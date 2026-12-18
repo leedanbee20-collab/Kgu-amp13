@@ -1,6 +1,6 @@
 /* 경기대 AMP 13기 원우수첩 service worker
    설치 조건 충족용 패스스루 + 오프라인 대비 캐시 폴백 */
-var CACHE_NAME = 'kgu-amp13-v1';
+var CACHE_NAME = 'kgu-amp13-v2';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {

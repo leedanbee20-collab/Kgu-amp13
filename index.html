@@ -27,8 +27,8 @@
    가리키는 그릇 — 닥섬유가 비치는 상아빛 한지 위에 먹색 글씨와 금박(#8C6A3A)으로
    직함과 이름을 새기고, 경기대 남색(#003876)은 책등의 천과 도장·강조에만 쓴다.
    바탕은 #F6F1E6(한지), 글이 놓이는 종이면은 #FBF8F1(한지 카드), 본문은 먹빛 #1E1C19.
-   모든 것이 '종이 위의 먹과 금'으로 앉는다: 원형 아바타 대신 금실 고리, 색인 탭 대신
-   책갈피 꼬리표(금실 밑줄), 강조는 금박 선과 낙관(도장), 목록은 먹줄 친 장부.
+   모든 것이 '종이 위의 먹과 금'으로 앉는다: 동그란 아바타 대신 반듯한 증명사진 틀,
+   색인 탭 대신 책갈피 꼬리표(금실 밑줄), 강조는 금박 선, 목록은 먹줄 친 장부.
    Dark mode: 같은 수첩을 등불 끈 밤에 펼친 것 — 짙은 먹남색 바탕에 한지빛 글씨와 금빛 선.
 ------------------------------------------------------------------ */
 
@@ -489,10 +489,10 @@ main { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
   position: relative;
   flex: none;
   display: block;
-  width: 46px; height: 46px;
+  width: 60px; height: 74px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -503,7 +503,7 @@ main { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
 .avatar:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .avatar-face {
   width: 100%; height: 100%;
-  border-radius: 50%;
+  border-radius: 8px;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -511,11 +511,11 @@ main { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
   box-shadow: 0 0 0 1px var(--gold-line);
   color: var(--gold-deep);
   font-family: Hahmlet, 'Nanum Myeongjo', serif;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
 }
-.avatar-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
 .cam {
   position: absolute;
   right: -2px; bottom: -2px;
@@ -946,6 +946,70 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
 .sheetbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .sheetbtn.primary { background: var(--navy); border-color: var(--navy); color: var(--on-navy); font-weight: 700; }
 .sheetbtn.danger { color: var(--alert); border-color: rgba(153, 48, 31, .35); }
+
+/* 사진 크게 보기 (사각형 증명사진 틀) */
+.photo-view {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 14, 6, .72);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.photo-view.is-open { opacity: 1; }
+.photo-view-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: min(84vw, 360px);
+  padding: 12px 12px 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background-color: var(--card);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+  transform: scale(.96);
+  transition: transform 180ms ease-out;
+}
+.photo-view.is-open .photo-view-card { transform: none; }
+.photo-view-img {
+  display: block;
+  width: min(72vw, 300px);
+  height: auto;
+  aspect-ratio: 60 / 74;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 8px;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px var(--gold-line);
+}
+.photo-view-name {
+  margin: 2px 0 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.photo-view-close {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.photo-view-close:active { background: var(--gold-wash); }
+.photo-view-close:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 /* Toast */
 .toast {
@@ -2082,6 +2146,15 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   </div>
 </div>
 
+<!-- 사진 크게 보기 (사진을 탭했을 때) -->
+<div class="photo-view" id="photoView" hidden>
+  <div class="photo-view-card" role="dialog" aria-modal="true" aria-labelledby="photoViewName">
+    <img class="photo-view-img" id="photoViewImg" alt="">
+    <p class="photo-view-name" id="photoViewName"></p>
+    <button class="photo-view-close" type="button" id="photoViewClose">닫기</button>
+  </div>
+</div>
+
 <!-- 원우 정보 입력·수정 시트 (관리자 모드) -->
 <div class="sheet-backdrop" id="infoSheet" hidden>
   <form class="sheet" id="infoForm" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle" novalidate>
@@ -2560,7 +2633,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     if (!face) return;
     if (photo) {
       btn.classList.add('has-photo');
-      btn.setAttribute('aria-label', name + ' 사진 바꾸기 또는 삭제');
+      btn.setAttribute('aria-label', admin ? name + ' 사진 바꾸기 또는 삭제' : name + ' 사진 크게 보기');
       var existing = face.querySelector('img.avatar-photo');
       if (existing) {
         existing.src = photo;
@@ -2574,14 +2647,18 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
       }
     } else {
       btn.classList.remove('has-photo');
-      btn.setAttribute('aria-label', name + ' 사진 추가');
+      btn.setAttribute('aria-label', admin ? name + ' 사진 추가' : name + ' 사진 없음');
       face.textContent = name.charAt(0);
     }
   }
 
   function refreshAvatars() {
     var btns = contactsRoot.querySelectorAll('button.avatar[data-n]');
-    Array.prototype.forEach.call(btns, applyPhotoToAvatar);
+    Array.prototype.forEach.call(btns, function (btn) {
+      applyPhotoToAvatar(btn);
+      var n = Number(btn.getAttribute('data-n'));
+      btn.disabled = !admin && !getPhoto(n);
+    });
   }
 
   function closestClass(node, cls) {
@@ -2647,11 +2724,51 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   }
 
   function onAvatarClick(c) {
-    if (!getPhoto(c.n)) {
-      openPicker(c.n);
+    var photo = getPhoto(c.n);
+    if (admin) {
+      if (!photo) {
+        openPicker(c.n);
+        return;
+      }
+      openSheet(c);
       return;
     }
-    openSheet(c);
+    if (photo) openPhotoView(c, photo);
+  }
+
+  /* 사진 크게 보기 (관리자 모드가 아닐 때 사진을 탭하면) */
+  var photoView = document.getElementById('photoView');
+  var photoViewImg = document.getElementById('photoViewImg');
+  var photoViewName = document.getElementById('photoViewName');
+  var photoViewClose = document.getElementById('photoViewClose');
+  var photoViewTimer = null;
+
+  function openPhotoView(c, photo) {
+    if (!photoView) return;
+    photoViewImg.src = photo;
+    photoViewImg.alt = c.name + ' 프로필 사진';
+    photoViewName.textContent = c.name;
+    clearTimeout(photoViewTimer);
+    photoView.hidden = false;
+    requestAnimationFrame(function () { photoView.classList.add('is-open'); });
+    try { photoViewClose.focus(); } catch (e) {}
+  }
+
+  function closePhotoView() {
+    if (!photoView || photoView.hidden) return;
+    photoView.classList.remove('is-open');
+    clearTimeout(photoViewTimer);
+    photoViewTimer = setTimeout(function () {
+      photoView.hidden = true;
+      photoViewImg.removeAttribute('src');
+    }, 180);
+  }
+
+  if (photoView) {
+    photoView.addEventListener('click', function (ev) {
+      if (ev.target === photoView) closePhotoView();
+    });
+    photoViewClose.addEventListener('click', closePhotoView);
   }
 
   function openSheet(c) {
@@ -2693,6 +2810,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
+    if (photoView && !photoView.hidden) closePhotoView();
     if (!photoSheet.hidden) closeSheet();
     if (!infoSheet.hidden) closeInfoSheet();
   });
@@ -3179,9 +3297,6 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     var adminEls = document.querySelectorAll('.admin-only');
     for (var i = 0; i < adminEls.length; i++) adminEls[i].hidden = !admin;
 
-    var avatars = contactsRoot.querySelectorAll('button.avatar');
-    for (var j = 0; j < avatars.length; j++) avatars[j].disabled = !admin;
-
     applyAllPhones();
     applyAllInfos();
     refreshAvatars();
@@ -3276,6 +3391,14 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
 
     var sheets = clone.querySelectorAll('.sheet-backdrop');
     for (var s = 0; s < sheets.length; s++) { sheets[s].hidden = true; sheets[s].classList.remove('is-open'); }
+
+    var pv = clone.querySelector('#photoView');
+    if (pv) {
+      pv.hidden = true;
+      pv.classList.remove('is-open');
+      var pvi = pv.querySelector('img');
+      if (pvi) pvi.removeAttribute('src');
+    }
 
     var xls = clone.querySelectorAll('.xlines');
     for (var xi = 0; xi < xls.length; xi++) { xls[xi].textContent = ''; xls[xi].hidden = true; }
@@ -3400,8 +3523,6 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     applyAllPhones();
     applyAllInfos();
     refreshAvatars();
-    var avs = contactsRoot.querySelectorAll('button.avatar');
-    for (var aj = 0; aj < avs.length; aj++) avs[aj].disabled = true;
     loadNotices();
     renderNotices();
     loadSchedules();
