@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="원우수첩">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="경기대 AMP 13기 원우수첩">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>경기대 AMP 13기 원우수첩</title>
+<style>
+/* ------------------------------------------------------------------
+   own-look — 「경기대 AMP 13기 원우수첩」
+   이 페이지가 될 수 있는 것 셋 (재료도 색도 겹치지 않게):
+   1) 손바느질로 묶은 한지 手帖 — 닥섬유가 비치는 상아빛 한지, 먹글씨, 금박 테두리, 책등의 남색 천.
+   2) 경기대 남색 법랑 교표 명판 — 짙은 남색 유리질 바탕, 금박 글씨, 놋쇠 나사.
+   3) 스마트폰 명함첩 앱 — 흰 카드, 파란 버튼, 회색 배경.
+   이 요청에 맞는 것: 1) "고급스러운 한지 느낌"이라는 말과 '원우수첩'이라는 이름이
+   가리키는 그릇 — 닥섬유가 비치는 상아빛 한지 위에 먹색 글씨와 금박(#8C6A3A)으로
+   직함과 이름을 새기고, 경기대 남색(#003876)은 책등의 천과 도장·강조에만 쓴다.
+   바탕은 #F6F1E6(한지), 글이 놓이는 종이면은 #FBF8F1(한지 카드), 본문은 먹빛 #1E1C19.
+   모든 것이 '종이 위의 먹과 금'으로 앉는다: 원형 아바타 대신 금실 고리, 색인 탭 대신
+   책갈피 꼬리표(금실 밑줄), 강조는 금박 선과 낙관(도장), 목록은 먹줄 친 장부.
+   Dark mode: 같은 수첩을 등불 끈 밤에 펼친 것 — 짙은 먹남색 바탕에 한지빛 글씨와 금빛 선.
+------------------------------------------------------------------ */
+
+:root {
+  --paper: #F6F1E6;
+  --paper-2: #EFE7D6;
+  --card: #FBF8F1;
+  --ink: #1E1C19;
+  --ink-2: #4A4338;
+  --ink-3: #6B6353;
+  --gold: #8C6A3A;
+  --gold-deep: #6A4D24;
+  --gold-line: rgba(140, 106, 58, .34);
+  --gold-line-soft: rgba(140, 106, 58, .17);
+  --gold-wash: rgba(140, 106, 58, .10);
+  --navy: #003876;
+  --navy-line: rgba(0, 56, 118, .30);
+  --on-navy: #FBF8F1;
+  --ok: #2E6B44;
+  --warn: #85540F;
+  --alert: #99301F;
+  --cover-light: rgba(255, 251, 240, .55);
+  --cover-low: rgba(30, 28, 25, .05);
+  --sheet-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 16px 32px -28px rgba(54, 40, 18, .55);
+  --hanji: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgMjYwIDI2MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUzLjMgMjIzLjlRMTE2LjAgMjE5LjkgNzguNSAyMTguNiIgc3Ryb2tlPSIjQzdCMzhBIiBzdHJva2Utd2lkdGg9IjEuMjUiIHN0cm9rZS1vcGFjaXR5PSIwLjA3MSIvPjxwYXRoIGQ9Ik0xMjMuNCAxMTguOFE5MS40IDEwNi44IDczLjQgNzcuOCIgc3Ryb2tlPSIjQzdCMzhBIiBzdHJva2Utd2lkdGg9IjAuNjIiIHN0cm9rZS1vcGFjaXR5PSIwLjEzNCIvPjxwYXRoIGQ9Ik03MS41IDExOC45UTEwNy40IDEwMy43IDE0Ni4wIDk3LjciIHN0cm9rZT0iIzlBN0M0QyIgc3Ryb2tlLXdpZHRoPSIwLjY2IiBzdHJva2Utb3BhY2l0eT0iMC4wNzIiLz48cGF0aCBkPSJNMTkxLjMgLTQuMVEyMDYuNSA1LjEgMjIzLjUgMC4yIiBzdHJva2U9IiM5QTdDNEMiIHN0cm9rZS13aWR0aD0iMC44MyIgc3Ryb2tlLW9wYWNpdHk9IjAuMTQ0Ii8+PHBhdGggZD0iTTE5MS4zIDI1NS45UTIwNi41IDI2NS4xIDIyMy41IDI2MC4yIiBzdHJva2U9IiM5QTdDNEMiIHN0cm9rZS13aWR0aD0iMC44MyIgc3Ryb2tlLW9wYWNpdHk9IjAuMTQ0Ii8+PHBhdGggZD0iTTE4Mi4wIDUwLjRRMTc5LjggNzguOCAxNTkuNSA5OS4wIiBzdHJva2U9IiM5QTdDNEMiIHN0cm9rZS13aWR0aD0iMC42OSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTAyIi8+PHBhdGggZD0iTTIzMC44IDE2OS42UTIxNS4yIDE0Mi4xIDIwMS42IDExMy41IiBzdHJva2U9IiM5QTdDNEMiIHN0cm9rZS13aWR0aD0iMC41OSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU4Ii8+PHBhdGggZD0iTTE4MS43IDIyMi4yUTE5NS42IDIyNS44IDIxMC4wIDIyNi44IiBzdHJva2U9IiM5QTdDNEMiIHN0cm9rZS13aWR0aD0iMC44MiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU2Ii8+PHBhdGggZD0iTTc3LjQgNy44UTgyLjcgLTI3LjMgNjUuMSAtNTguMSIgc3Ryb2tlPSIjOUE3QzRDIiBzdHJva2Utd2lkdGg9IjEuMDUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwNCIvPjxwYXRoIGQ9Ik03Ny40IDI2Ny44UTgyLjcgMjMyLjcgNjUuMSAyMDEuOSIgc3Ryb2tlPSIjOUE3QzRDIiBzdHJva2Utd2lkdGg9IjEuMDUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwNCIvPjxwYXRoIGQ9Ik0xNjUuMCAyNDYuMVExNDkuMiAyMjEuNiAxNTQuOCAxOTIuOSIgc3Ryb2tlPSIjQjM5QTZEIiBzdHJva2Utd2lkdGg9IjAuNzIiIHN0cm9rZS1vcGFjaXR5PSIwLjE0NiIvPjxwYXRoIGQ9Ik05OS4wIDE0OS40UTkzLjggMTgwLjEgMTAwLjIgMjEwLjYiIHN0cm9rZT0iIzZGNUMzRCIgc3Ryb2tlLXdpZHRoPSIxLjAxIiBzdHJva2Utb3BhY2l0eT0iMC4xMTEiLz48cGF0aCBkPSJNMzUuMiA3LjVRMjYuNiAtOC40IDE0LjYgLTIxLjgiIHN0cm9rZT0iI0M3QjM4QSIgc3Ryb2tlLXdpZHRoPSIwLjc4IiBzdHJva2Utb3BhY2l0eT0iMC4xMzgiLz48cGF0aCBkPSJNMzUuMiAyNjcuNVEyNi42IDI1MS42IDE0LjYgMjM4LjIiIHN0cm9rZT0iI0M3QjM4QSIgc3Ryb2tlLXdpZHRoPSIwLjc4IiBzdHJva2Utb3BhY2l0eT0iMC4xMzgiLz48cGF0aCBkPSJNMTI3LjEgMTY1LjNRMTU2LjAgMTY1LjYgMTgxLjAgMTUxLjQiIHN0cm9rZT0iIzZGNUMzRCIgc3Ryb2tlLXdpZHRoPSIwLjkzIiBzdHJva2Utb3BhY2l0eT0iMC4xNDgiLz48cGF0aCBkPSJNMTg1LjMgMTg0LjVRMTcxLjAgMTk5LjEgMTY0LjcgMjE4LjYiIHN0cm9rZT0iI0M3QjM4QSIgc3Ryb2tlLXdpZHRoPSIxLjI2IiBzdHJva2Utb3BhY2l0eT0iMC4wODQiLz48cGF0aCBkPSJNMTg4LjkgMTc5LjBRMTY5LjEgMTc1LjkgMTUwLjkgMTY3LjUiIHN0cm9rZT0iIzlBN0M0QyIgc3Ryb2tlLXdpZHRoPSIxLjIwIiBzdHJva2Utb3BhY2l0eT0iMC4wNTciLz48cGF0aCBkPSJNOTkuNCAxMjIuOVE4OC4zIDEwNi42IDczLjkgOTMuMSIgc3Ryb2tlPSIjOEM2QTNBIiBzdHJva2Utd2lkdGg9IjAuOTAiIHN0cm9rZS1vcGFjaXR5PSIwLjA5OSIvPjxwYXRoIGQ9Ik0zMC41IDEyOS42UTMyLjEgMTYxLjMgNDcuNCAxODkuMSIgc3Ryb2tlPSIjQzdCMzhBIiBzdHJva2Utd2lkdGg9IjEuMjkiIHN0cm9rZS1vcGFjaXR5PSIwLjEzMCIvPjxwYXRoIGQ9Ik0xMjQuMSAyMDEuNVExNTcuOCAyMTMuOSAxODEuNyAyNDAuNyIgc3Ryb2tlPSIjOEM2QTNBIiBzdHJva2Utd2lkdGg9IjAuOTciIHN0cm9rZS1vcGFjaXR5PSIwLjEwNyIvPjxwYXRoIGQ9Ik0yNTIuMCAxNTEuN1EyMjUuMSAxNjguNSAxOTMuNSAxNjcuMyIgc3Ryb2tlPSIjOUE3QzRDIiBzdHJva2Utd2lkdGg9IjEuMjkiIHN0cm9rZS1vcGFjaXR5PSIwLjA5NSIvPjxwYXRoIGQ9Ik0yMTUuMCAxMjYuOVExODkuNCA5My4wIDE4MS4xIDUxLjMiIHN0cm9rZT0iI0IzOUE2RCIgc3Ryb2tlLXdpZHRoPSIwLjYxIiBzdHJva2Utb3BhY2l0eT0iMC4xNDgiLz48cGF0aCBkPSJNMjM1LjEgMTE2LjVRMjI0LjcgMTM2LjggMjE4LjkgMTU4LjciIHN0cm9rZT0iIzZGNUMzRCIgc3Ryb2tlLXdpZHRoPSIxLjA2IiBzdHJva2Utb3BhY2l0eT0iMC4xMjgiLz48cGF0aCBkPSJNMTczLjggODYuMVExNDAuMiA2My42IDEzMi4xIDIzLjkiIHN0cm9rZT0iIzlBN0M0QyIgc3Ryb2tlLXdpZHRoPSIwLjYzIiBzdHJva2Utb3BhY2l0eT0iMC4xMTQiLz48cGF0aCBkPSJNMTcwLjcgLTU0LjNRMTkwLjUgLTE4LjYgMjIwLjYgOS4wIiBzdHJva2U9IiNCMzlBNkQiIHN0cm9rZS13aWR0aD0iMS4zMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTExIi8+PHBhdGggZD0iTTE3MC43IDIwNS43UTE5MC41IDI0MS40IDIyMC42IDI2OS4wIiBzdHJva2U9IiNCMzlBNkQiIHN0cm9rZS13aWR0aD0iMS4zMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTExIi8+PGNpcmNsZSBjeD0iMjAyLjQiIGN5PSI3Mi4yIiByPSIwLjcyIiBmaWxsPSIjNkU1QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDkyIi8+PGNpcmNsZSBjeD0iMjQwLjYiIGN5PSIxMC4xIiByPSIwLjk0IiBmaWxsPSIjQkJBNTdBIiBmaWxsLW9wYWNpdHk9IjAuMDcxIi8+PGNpcmNsZSBjeD0iMjguNiIgY3k9IjQzLjkiIHI9IjAuNzAiIGZpbGw9IiNCQkE1N0EiIGZpbGwtb3BhY2l0eT0iMC4xMjciLz48Y2lyY2xlIGN4PSI0Mi41IiBjeT0iMjA5LjQiIHI9IjAuOTYiIGZpbGw9IiNCQkE1N0EiIGZpbGwtb3BhY2l0eT0iMC4wNzgiLz48Y2lyY2xlIGN4PSIxNzMuMyIgY3k9IjExLjkiIHI9IjAuOTEiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wNTYiLz48Y2lyY2xlIGN4PSIxOTcuMCIgY3k9Ijk3LjgiIHI9IjAuNDMiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wNjAiLz48Y2lyY2xlIGN4PSI0Ni4wIiBjeT0iMTYyLjEiIHI9IjAuNjAiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4xMjIiLz48Y2lyY2xlIGN4PSI3Ny42IiBjeT0iMjUxLjkiIHI9IjAuOTQiIGZpbGw9IiNCQkE1N0EiIGZpbGwtb3BhY2l0eT0iMC4xMDQiLz48Y2lyY2xlIGN4PSIyNTYuOCIgY3k9IjIyMC45IiByPSIwLjg0IiBmaWxsPSIjOEM2QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDgwIi8+PGNpcmNsZSBjeD0iMTUuNyIgY3k9IjI0Ny4zIiByPSIwLjQwIiBmaWxsPSIjNkU1QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDgwIi8+PGNpcmNsZSBjeD0iMTMzLjkiIGN5PSIxMzguMSIgcj0iMC42MiIgZmlsbD0iI0JCQTU3QSIgZmlsbC1vcGFjaXR5PSIwLjA4NCIvPjxjaXJjbGUgY3g9IjEzMS4wIiBjeT0iNjMuNSIgcj0iMC41NSIgZmlsbD0iI0JCQTU3QSIgZmlsbC1vcGFjaXR5PSIwLjExNiIvPjxjaXJjbGUgY3g9IjEyMS40IiBjeT0iMTU3LjgiIHI9IjAuNTEiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wNjciLz48Y2lyY2xlIGN4PSIzOC40IiBjeT0iMjU5LjAiIHI9IjAuOTQiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wODgiLz48Y2lyY2xlIGN4PSIxOTguOCIgY3k9IjIyMi4zIiByPSIwLjY5IiBmaWxsPSIjNkU1QTNBIiBmaWxsLW9wYWNpdHk9IjAuMTI0Ii8+PGNpcmNsZSBjeD0iMTI0LjIiIGN5PSIwLjgiIHI9IjAuNTQiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4xMTMiLz48Y2lyY2xlIGN4PSIxODAuOCIgY3k9IjI1OS4zIiByPSIwLjY0IiBmaWxsPSIjOEM2QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDgwIi8+PGNpcmNsZSBjeD0iMTE4LjYiIGN5PSIyMTYuMCIgcj0iMC41MSIgZmlsbD0iIzZFNUEzQSIgZmlsbC1vcGFjaXR5PSIwLjA3NyIvPjxjaXJjbGUgY3g9IjQ5LjgiIGN5PSIzMi44IiByPSIwLjcxIiBmaWxsPSIjNkU1QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDY4Ii8+PGNpcmNsZSBjeD0iMTI1LjAiIGN5PSIyNy41IiByPSIwLjk1IiBmaWxsPSIjQkJBNTdBIiBmaWxsLW9wYWNpdHk9IjAuMTIyIi8+PGNpcmNsZSBjeD0iMjIzLjUiIGN5PSIyMDQuMCIgcj0iMC45NyIgZmlsbD0iIzhDNkEzQSIgZmlsbC1vcGFjaXR5PSIwLjExNyIvPjxjaXJjbGUgY3g9IjIwNC40IiBjeT0iMTEwLjAiIHI9IjAuNjgiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wOTEiLz48Y2lyY2xlIGN4PSIyNDcuNCIgY3k9Ijg4LjYiIHI9IjAuODIiIGZpbGw9IiM2RTVBM0EiIGZpbGwtb3BhY2l0eT0iMC4wNjAiLz48Y2lyY2xlIGN4PSIyNi45IiBjeT0iMjAzLjQiIHI9IjAuNTciIGZpbGw9IiNCQkE1N0EiIGZpbGwtb3BhY2l0eT0iMC4xMDciLz48Y2lyY2xlIGN4PSIxNDUuOCIgY3k9IjEyMi4zIiByPSIwLjgxIiBmaWxsPSIjQkJBNTdBIiBmaWxsLW9wYWNpdHk9IjAuMDg4Ii8+PGNpcmNsZSBjeD0iMTI3LjQiIGN5PSI1NS45IiByPSIwLjgxIiBmaWxsPSIjQkJBNTdBIiBmaWxsLW9wYWNpdHk9IjAuMDk0Ii8+PGNpcmNsZSBjeD0iMTUxLjkiIGN5PSIxNDIuNCIgcj0iMC43NSIgZmlsbD0iI0JCQTU3QSIgZmlsbC1vcGFjaXR5PSIwLjA5NSIvPjxjaXJjbGUgY3g9IjI1LjkiIGN5PSIyMjguNCIgcj0iMC44OSIgZmlsbD0iIzhDNkEzQSIgZmlsbC1vcGFjaXR5PSIwLjA2MCIvPjxjaXJjbGUgY3g9IjE2My4zIiBjeT0iOTguNSIgcj0iMC44MyIgZmlsbD0iI0JCQTU3QSIgZmlsbC1vcGFjaXR5PSIwLjA1OSIvPjxjaXJjbGUgY3g9IjgzLjMiIGN5PSIyMzkuMyIgcj0iMC44NCIgZmlsbD0iIzZFNUEzQSIgZmlsbC1vcGFjaXR5PSIwLjA2MSIvPjxjaXJjbGUgY3g9IjEuMCIgY3k9IjExMS44IiByPSIwLjkzIiBmaWxsPSIjQkJBNTdBIiBmaWxsLW9wYWNpdHk9IjAuMTA0Ii8+PGNpcmNsZSBjeD0iMTQxLjAiIGN5PSIxMTYuNiIgcj0iMC40MCIgZmlsbD0iIzhDNkEzQSIgZmlsbC1vcGFjaXR5PSIwLjA2OSIvPjxjaXJjbGUgY3g9IjE4My4wIiBjeT0iMTA5LjYiIHI9IjAuNDMiIGZpbGw9IiNCQkE1N0EiIGZpbGwtb3BhY2l0eT0iMC4wNzgiLz48Y2lyY2xlIGN4PSIyMDcuMSIgY3k9IjE4MS40IiByPSIwLjUzIiBmaWxsPSIjNkU1QTNBIiBmaWxsLW9wYWNpdHk9IjAuMDg2Ii8+PC9nPjwvc3ZnPg==");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12171F;
+    --paper-2: #1C2430;
+    --card: #192029;
+    --ink: #F1E8D5;
+    --ink-2: #C9BEA8;
+    --ink-3: #9C907B;
+    --gold: #C9A76B;
+    --gold-deep: #DFBF86;
+    --gold-line: rgba(201, 167, 107, .34);
+    --gold-line-soft: rgba(201, 167, 107, .16);
+    --gold-wash: rgba(201, 167, 107, .10);
+    --navy: #8CB0EA;
+    --navy-line: rgba(140, 176, 234, .34);
+    --on-navy: #0F1620;
+    --ok: #86C9A1;
+    --warn: #E3B970;
+    --alert: #F39583;
+    --cover-light: rgba(255, 244, 216, .06);
+    --cover-low: rgba(0, 0, 0, .28);
+    --sheet-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 16px 32px -28px rgba(0, 0, 0, .8);
+    --hanji: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgMjYwIDI2MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTU4LjAgMTM5LjJRMTc0LjMgMTQwLjAgMTkwLjUgMTM5LjEiIHN0cm9rZT0iI0NEQkI5MiIgc3Ryb2tlLXdpZHRoPSIwLjk2IiBzdHJva2Utb3BhY2l0eT0iMC4wNjUiLz48cGF0aCBkPSJNNC4wIDQyLjRRMi4xIDU2LjUgLTUuOSA2OC4zIiBzdHJva2U9IiNGM0U4RDIiIHN0cm9rZS13aWR0aD0iMC45NCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDQ4Ii8+PHBhdGggZD0iTTI2NC4wIDQyLjRRMjYyLjEgNTYuNSAyNTQuMSA2OC4zIiBzdHJva2U9IiNGM0U4RDIiIHN0cm9rZS13aWR0aD0iMC45NCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDQ4Ii8+PHBhdGggZD0iTTQ0LjAgMTkuMFE2Mi4yIDIxLjMgNzcuOSAxMS45IiBzdHJva2U9IiNDREJCOTIiIHN0cm9rZS13aWR0aD0iMS4yOSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDQyIi8+PHBhdGggZD0iTTEwLjggMTI5LjVRMy4zIDExMC45IC05LjkgOTUuOCIgc3Ryb2tlPSIjQTY5NDczIiBzdHJva2Utd2lkdGg9IjEuMTMiIHN0cm9rZS1vcGFjaXR5PSIwLjA4MCIvPjxwYXRoIGQ9Ik0yNzAuOCAxMjkuNVEyNjMuMyAxMTAuOSAyNTAuMSA5NS44IiBzdHJva2U9IiNBNjk0NzMiIHN0cm9rZS13aWR0aD0iMS4xMyIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgwIi8+PHBhdGggZD0iTTY3LjYgODQuMFE5Ni40IDg3LjUgMTI1LjQgODguMyIgc3Ryb2tlPSIjQ0RCQjkyIiBzdHJva2Utd2lkdGg9IjEuMTUiIHN0cm9rZS1vcGFjaXR5PSIwLjA3OSIvPjxwYXRoIGQ9Ik0yNS4wIDc4LjdRMjYuMyA2MS40IDMzLjkgNDUuOSIgc3Ryb2tlPSIjRjNFOEQyIiBzdHJva2Utd2lkdGg9IjAuNDciIHN0cm9rZS1vcGFjaXR5PSIwLjA1NyIvPjxwYXRoIGQ9Ik0zNi4xIDkyLjRROS4zIDg5LjggLTE2LjAgODAuNyIgc3Ryb2tlPSIjQ0RCQjkyIiBzdHJva2Utd2lkdGg9IjAuNzciIHN0cm9rZS1vcGFjaXR5PSIwLjA0MiIvPjxwYXRoIGQ9Ik0yOTYuMSA5Mi40UTI2OS4zIDg5LjggMjQ0LjAgODAuNyIgc3Ryb2tlPSIjQ0RCQjkyIiBzdHJva2Utd2lkdGg9IjAuNzciIHN0cm9rZS1vcGFjaXR5PSIwLjA0MiIvPjxwYXRoIGQ9Ik0xODcuMiA0NC42UTIwOC4yIDM5LjEgMjI2LjcgNTAuMyIgc3Ryb2tlPSIjRjNFOEQyIiBzdHJva2Utd2lkdGg9IjAuNTQiIHN0cm9rZS1vcGFjaXR5PSIwLjA0NCIvPjxwYXRoIGQ9Ik0xOTguNSA3OS42UTE2NS40IDEwMi4xIDEyNS45IDEwNy45IiBzdHJva2U9IiNBNjk0NzMiIHN0cm9rZS13aWR0aD0iMS4wOCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU4Ii8+PHBhdGggZD0iTS02OS40IDE3MC44US0zNC42IDE3OS4zIDAuOCAxODUuMSIgc3Ryb2tlPSIjRjNFOEQyIiBzdHJva2Utd2lkdGg9IjAuNzkiIHN0cm9rZS1vcGFjaXR5PSIwLjA1MCIvPjxwYXRoIGQ9Ik0xOTAuNiAxNzAuOFEyMjUuNCAxNzkuMyAyNjAuOCAxODUuMSIgc3Ryb2tlPSIjRjNFOEQyIiBzdHJva2Utd2lkdGg9IjAuNzkiIHN0cm9rZS1vcGFjaXR5PSIwLjA1MCIvPjxwYXRoIGQ9Ik0xNDIuMiAxMTcuMFE5NS43IDEwOS45IDUyLjkgMTI5LjMiIHN0cm9rZT0iI0U5RENDMSIgc3Ryb2tlLXdpZHRoPSIxLjA3IiBzdHJva2Utb3BhY2l0eT0iMC4wNTgiLz48cGF0aCBkPSJNMTkuNCA5Mi41UTEzLjQgNzUuMSAxNi45IDU3LjEiIHN0cm9rZT0iI0U5RENDMSIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2Utb3BhY2l0eT0iMC4wNjQiLz48cGF0aCBkPSJNMTEyLjIgODcuNlExMTMuMyA2Ni4yIDExNS4xIDQ0LjgiIHN0cm9rZT0iI0U5RENDMSIgc3Ryb2tlLXdpZHRoPSIwLjk2IiBzdHJva2Utb3BhY2l0eT0iMC4wMzUiLz48cGF0aCBkPSJNODguNyAtMTIuMFE5OC40IDguOSAxMTcuOSAyMS4wIiBzdHJva2U9IiNDREJCOTIiIHN0cm9rZS13aWR0aD0iMS4wMiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDY3Ii8+PHBhdGggZD0iTTg4LjcgMjQ4LjBROTguNCAyNjguOSAxMTcuOSAyODEuMCIgc3Ryb2tlPSIjQ0RCQjkyIiBzdHJva2Utd2lkdGg9IjEuMDIiIHN0cm9rZS1vcGFjaXR5PSIwLjA2NyIvPjxwYXRoIGQ9Ik0tMzIuOCAxODIuNlEwLjggMTkxLjEgMzQuNCAxODIuOSIgc3Ryb2tlPSIjQTY5NDczIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjA4MCIvPjxwYXRoIGQ9Ik0yMjcuMiAxODIuNlEyNjAuOCAxOTEuMSAyOTQuNCAxODIuOSIgc3Ryb2tlPSIjQTY5NDczIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjA4MCIvPjxwYXRoIGQ9Ik0xMDguMSA2My4yUTkzLjEgNTYuNCA4MC45IDQ1LjMiIHN0cm9rZT0iI0U5RENDMSIgc3Ryb2tlLXdpZHRoPSIxLjIyIiBzdHJva2Utb3BhY2l0eT0iMC4wNjYiLz48cGF0aCBkPSJNNTQuMSAyMi43UTMzLjAgOS41IDguNCAxMy45IiBzdHJva2U9IiNFOURDQzEiIHN0cm9rZS13aWR0aD0iMC42MyIgc3Ryb2tlLW9wYWNpdHk9IjAuMDY5Ii8+PHBhdGggZD0iTTIxLjEgMjA1LjFRLTIuOSAyMDIuMCAtMjYuNyAyMDYuMyIgc3Ryb2tlPSIjRTlEQ0MxIiBzdHJva2Utd2lkdGg9IjAuNzMiIHN0cm9rZS1vcGFjaXR5PSIwLjA4NCIvPjxwYXRoIGQ9Ik0yODEuMSAyMDUuMVEyNTcuMSAyMDIuMCAyMzMuMyAyMDYuMyIgc3Ryb2tlPSIjRTlEQ0MxIiBzdHJva2Utd2lkdGg9IjAuNzMiIHN0cm9rZS1vcGFjaXR5PSIwLjA4NCIvPjxwYXRoIGQ9Ik0tNDAuMyAxMDguM1EtMTEuMiAxMzguOSAyNS45IDE1OS4yIiBzdHJva2U9IiNGM0U4RDIiIHN0cm9rZS13aWR0aD0iMS4yNCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDM5Ii8+PHBhdGggZD0iTTIxOS43IDEwOC4zUTI0OC44IDEzOC45IDI4NS45IDE1OS4yIiBzdHJva2U9IiNGM0U4RDIiIHN0cm9rZS13aWR0aD0iMS4yNCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDM5Ii8+PHBhdGggZD0iTTYyLjggMTU2LjNRODYuNyAxMjcuNSA5MS41IDkwLjUiIHN0cm9rZT0iI0NEQkI5MiIgc3Ryb2tlLXdpZHRoPSIwLjU5IiBzdHJva2Utb3BhY2l0eT0iMC4wNTMiLz48cGF0aCBkPSJNMjE0LjMgMTU5LjdRMTgwLjggMTc5LjMgMTUwLjQgMjAzLjUiIHN0cm9rZT0iI0NEQkI5MiIgc3Ryb2tlLXdpZHRoPSIwLjcyIiBzdHJva2Utb3BhY2l0eT0iMC4wODEiLz48cGF0aCBkPSJNMTQwLjYgNzkuMFExNTkuNiAxMDIuOCAxNjcuNSAxMzIuMiIgc3Ryb2tlPSIjQTY5NDczIiBzdHJva2Utd2lkdGg9IjAuODciIHN0cm9rZS1vcGFjaXR5PSIwLjA3NyIvPjxjaXJjbGUgY3g9IjE2MC4yIiBjeT0iMC45IiByPSIwLjQxIiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMDg0Ii8+PGNpcmNsZSBjeD0iMTgxLjYiIGN5PSIxOTkuNyIgcj0iMC40MSIgZmlsbD0iI0U0RDdCQyIgZmlsbC1vcGFjaXR5PSIwLjA5NCIvPjxjaXJjbGUgY3g9IjU1LjMiIGN5PSIyNDEuMyIgcj0iMC40MSIgZmlsbD0iI0I3QTY4NSIgZmlsbC1vcGFjaXR5PSIwLjEwNiIvPjxjaXJjbGUgY3g9IjIxMS4wIiBjeT0iMTI0LjAiIHI9IjAuNDAiIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wODMiLz48Y2lyY2xlIGN4PSIzOS44IiBjeT0iMTgxLjQiIHI9IjAuNTIiIGZpbGw9IiNCN0E2ODUiIGZpbGwtb3BhY2l0eT0iMC4xMTUiLz48Y2lyY2xlIGN4PSIxODcuNiIgY3k9Ijg2LjYiIHI9IjAuNTgiIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wNTkiLz48Y2lyY2xlIGN4PSI4Mi45IiBjeT0iMjAwLjciIHI9IjAuNTAiIGZpbGw9IiNCN0E2ODUiIGZpbGwtb3BhY2l0eT0iMC4wNTkiLz48Y2lyY2xlIGN4PSIyNTUuNSIgY3k9IjE2Mi41IiByPSIwLjc3IiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMDY0Ii8+PGNpcmNsZSBjeD0iNTMuMSIgY3k9IjE3OS4yIiByPSIwLjc5IiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMDg4Ii8+PGNpcmNsZSBjeD0iNjUuNSIgY3k9IjIyMC4xIiByPSIwLjg3IiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMDgxIi8+PGNpcmNsZSBjeD0iMjA2LjciIGN5PSI0MC43IiByPSIwLjc0IiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMTA1Ii8+PGNpcmNsZSBjeD0iMjE4LjAiIGN5PSIxMS4yIiByPSIwLjkxIiBmaWxsPSIjRTREN0JDIiBmaWxsLW9wYWNpdHk9IjAuMDgyIi8+PGNpcmNsZSBjeD0iMjMwLjEiIGN5PSI1Ny41IiByPSIwLjU0IiBmaWxsPSIjQjdBNjg1IiBmaWxsLW9wYWNpdHk9IjAuMDU0Ii8+PGNpcmNsZSBjeD0iOTcuMSIgY3k9IjcwLjEiIHI9IjAuNDIiIGZpbGw9IiNCN0E2ODUiIGZpbGwtb3BhY2l0eT0iMC4xMDAiLz48Y2lyY2xlIGN4PSIxNTIuMCIgY3k9IjE4OS40IiByPSIwLjgxIiBmaWxsPSIjQjdBNjg1IiBmaWxsLW9wYWNpdHk9IjAuMTA4Ii8+PGNpcmNsZSBjeD0iMTI3LjgiIGN5PSIyNDkuMyIgcj0iMC4zOSIgZmlsbD0iI0U0RDdCQyIgZmlsbC1vcGFjaXR5PSIwLjA2OCIvPjxjaXJjbGUgY3g9IjExMC4wIiBjeT0iMTU4LjQiIHI9IjAuNDUiIGZpbGw9IiNFNEQ3QkMiIGZpbGwtb3BhY2l0eT0iMC4wNTEiLz48Y2lyY2xlIGN4PSIxNzQuNiIgY3k9IjE5Mi45IiByPSIwLjc1IiBmaWxsPSIjQjdBNjg1IiBmaWxsLW9wYWNpdHk9IjAuMDk4Ii8+PGNpcmNsZSBjeD0iMjE5LjEiIGN5PSIyMTUuNyIgcj0iMC43OCIgZmlsbD0iI0U0RDdCQyIgZmlsbC1vcGFjaXR5PSIwLjA4NiIvPjxjaXJjbGUgY3g9Ijk1LjEiIGN5PSIyMjMuNCIgcj0iMC41NyIgZmlsbD0iIzhFODA2NiIgZmlsbC1vcGFjaXR5PSIwLjA5MyIvPjxjaXJjbGUgY3g9IjI1OS4wIiBjeT0iMjA1LjMiIHI9IjAuNjUiIGZpbGw9IiNCN0E2ODUiIGZpbGwtb3BhY2l0eT0iMC4wOTQiLz48Y2lyY2xlIGN4PSI5NC44IiBjeT0iNzIuOSIgcj0iMC4zNyIgZmlsbD0iI0I3QTY4NSIgZmlsbC1vcGFjaXR5PSIwLjA1MiIvPjxjaXJjbGUgY3g9IjEwMi43IiBjeT0iMTc4LjUiIHI9IjAuOTUiIGZpbGw9IiNCN0E2ODUiIGZpbGwtb3BhY2l0eT0iMC4wNTUiLz48Y2lyY2xlIGN4PSI5My40IiBjeT0iMjI4LjkiIHI9IjAuNDMiIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wNTciLz48Y2lyY2xlIGN4PSIxMTkuOSIgY3k9IjgwLjUiIHI9IjAuNTgiIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wOTMiLz48Y2lyY2xlIGN4PSIxNzAuNCIgY3k9IjgxLjUiIHI9IjAuOTciIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wNTQiLz48Y2lyY2xlIGN4PSI1OS42IiBjeT0iNTEuNiIgcj0iMC41MiIgZmlsbD0iI0I3QTY4NSIgZmlsbC1vcGFjaXR5PSIwLjA1NCIvPjxjaXJjbGUgY3g9IjE2MC45IiBjeT0iMjQ3LjUiIHI9IjAuODAiIGZpbGw9IiNFNEQ3QkMiIGZpbGwtb3BhY2l0eT0iMC4xMDQiLz48Y2lyY2xlIGN4PSI2Ni4xIiBjeT0iMTgyLjEiIHI9IjAuNDciIGZpbGw9IiNFNEQ3QkMiIGZpbGwtb3BhY2l0eT0iMC4xMTYiLz48Y2lyY2xlIGN4PSI0NS43IiBjeT0iNDguNiIgcj0iMC44NCIgZmlsbD0iI0U0RDdCQyIgZmlsbC1vcGFjaXR5PSIwLjA2NSIvPjxjaXJjbGUgY3g9IjE3LjciIGN5PSIyMzguMSIgcj0iMC42OSIgZmlsbD0iIzhFODA2NiIgZmlsbC1vcGFjaXR5PSIwLjEwNSIvPjxjaXJjbGUgY3g9IjI0MS4wIiBjeT0iMTI0LjAiIHI9IjAuNjMiIGZpbGw9IiM4RTgwNjYiIGZpbGwtb3BhY2l0eT0iMC4wNjYiLz48Y2lyY2xlIGN4PSIxMzAuMyIgY3k9IjE1NS4wIiByPSIwLjk2IiBmaWxsPSIjQjdBNjg1IiBmaWxsLW9wYWNpdHk9IjAuMDY1Ii8+PGNpcmNsZSBjeD0iMTkzLjIiIGN5PSIyMy43IiByPSIwLjg1IiBmaWxsPSIjOEU4MDY2IiBmaWxsLW9wYWNpdHk9IjAuMTA2Ii8+PC9nPjwvc3ZnPg==");
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  background-image: var(--hanji);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+::selection { background: var(--gold-wash); }
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.serif { font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif; }
+
+/* ---------- 표지 ---------- */
+.cover {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(30px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)) calc(38px + env(safe-area-inset-left));
+  background-color: var(--paper);
+  background-image:
+    var(--hanji),
+    radial-gradient(120% 70% at 50% 0%, var(--cover-light) 0%, rgba(255, 251, 240, 0) 60%),
+    linear-gradient(180deg, rgba(140, 106, 58, .07) 0%, rgba(140, 106, 58, 0) 28%, var(--cover-low) 100%);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: opacity 260ms ease-out, transform 260ms ease-out;
+}
+.cover-spine {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  z-index: 2;
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 9vh 0;
+  background: linear-gradient(90deg, #002750 0%, #003876 58%, #0D478A 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .10), 3px 0 12px -6px rgba(10, 12, 20, .65);
+}
+.cover-spine::before {
+  content: "";
+  position: absolute;
+  top: 7vh; bottom: 7vh; left: 50%;
+  width: 1.5px;
+  margin-left: -.75px;
+  background: linear-gradient(180deg, rgba(232, 204, 146, .9), rgba(203, 168, 102, .55));
+}
+.cover-spine i {
+  position: relative;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #001B3D;
+  box-shadow: 0 0 0 1.5px rgba(232, 204, 146, .85);
+}
+.cover-frame {
+  position: absolute;
+  inset: 14px 14px 14px 34px;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.cover-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--gold-line-soft);
+  border-radius: 2px;
+}
+.cover:focus-visible { outline: 3px solid var(--navy); outline-offset: -5px; }
+.cover.is-leaving { opacity: 0; transform: translateX(-26px) scale(.985); pointer-events: none; }
+.cover:active .cover-open { background: var(--gold-wash); }
+
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.cover-logo { margin-top: clamp(30px, 9vh, 76px); display: inline-flex; align-items: center; justify-content: center; }
+.cover-logo img { display: block; width: clamp(126px, 38vw, 170px); height: auto; }
+.cover-title { margin: auto 0; padding: 22px 0; display: flex; flex-direction: column; align-items: center; }
+.cover-class {
+  margin: 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: clamp(19px, 5.4vw, 25px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--navy);
+}
+.cover-rule { position: relative; display: block; width: 54px; height: 1px; margin: 16px 0 14px; background: var(--gold); }
+.cover-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 5px; height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.cover-name {
+  margin: 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: clamp(46px, 13.5vw, 70px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--ink);
+}
+.cover-seal {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  width: 40px; height: 40px;
+  padding: 3px 2px 2px;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.cover-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+.cover-made { margin: 0; font-size: 12.5px; line-height: 1.4; letter-spacing: 0.12em; color: var(--ink-3); }
+.cover-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px 0 20px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.cover-open .glyph { width: 18px; height: 18px; animation: cover-nudge 1.8s ease-in-out infinite; }
+@keyframes cover-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+
+/* ---------- 본문 진입 전환 ---------- */
+.app { opacity: 0; transform: translateX(22px); transition: opacity 260ms ease-out, transform 260ms ease-out; }
+.app.is-open { opacity: 1; transform: none; }
+
+/* Header */
+.top { padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: 6px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand > div { min-width: 0; flex: 1; }
+.brand-logo { flex: none; display: block; width: 38px; height: auto; }
+h1 {
+  margin: 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: clamp(16.5px, 4.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.sub { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; letter-spacing: 0.01em; color: var(--ink-3); }
+
+/* Tabs — 책갈피 꼬리표 */
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--paper);
+  background-image: var(--hanji);
+  padding: calc(4px + env(safe-area-inset-top)) 0 0;
+}
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-bottom: 1px solid var(--gold-line);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease-out, color 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab[aria-pressed="true"] { color: var(--ink); }
+.tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.tab:active { transform: scale(.97); }
+.tab:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; border-radius: 4px; }
+.tab .cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  font-family: Pretendard, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.tab[aria-pressed="true"] .cnt { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.backtab { padding: 0 10px 0 6px; font-family: Pretendard, -apple-system, sans-serif; font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
+.backtab .glyph { width: 18px; height: 18px; }
+
+main { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+.panel { padding-top: 12px; }
+
+/* 관리자 바 (관리자 모드일 때만) */
+.adminbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 6px 8px 6px 14px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.adminbar button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: .92;
+}
+.adminbar button:active { transform: scale(.97); }
+
+/* 한지 종이면 (본문 카드) */
+.paper {
+  position: relative;
+  min-width: 0;
+  background-color: var(--card);
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  padding: 14px 14px 12px;
+  box-shadow: var(--sheet-shadow);
+}
+.panel { padding-top: 12px; }
+
+.sec-head { display: flex; align-items: center; gap: 8px; padding: 6px 2px 10px; }
+.sec-seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.sec-name {
+  margin: 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.sec-count { padding-top: 3px; font-size: 12px; color: var(--ink-3); }
+.sec-rule { flex: 1; height: 1px; margin-left: 4px; background: linear-gradient(90deg, var(--gold-line), transparent); }
+.group + .group { margin-top: 12px; }
+
+/* Search */
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 2px 0 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  background-color: var(--paper-2);
+  transition: box-shadow 120ms ease-out, border-color 120ms ease-out;
+}
+.searchbar .glyph { width: 20px; height: 20px; color: var(--ink-3); }
+.searchbar input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.searchbar input::placeholder { color: var(--ink-3); opacity: .85; }
+.searchbar input::-webkit-search-cancel-button,
+.searchbar input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.searchbar:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-wash); }
+
+.iconbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 1px solid var(--gold-line-soft);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.iconbtn .glyph { width: 19px; height: 19px; }
+.iconbtn:active { transform: scale(.96); }
+.iconbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.iconbtn[aria-pressed="true"] { background: var(--gold-wash); border-color: var(--gold); color: var(--gold-deep); }
+.searchbar .iconbtn { border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); }
+
+.count { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+
+/* Glyphs */
+.glyph {
+  width: 20px; height: 20px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Contacts */
+.contacts { list-style: none; margin: 0; padding: 0; }
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--gold-line-soft);
+}
+.contact:last-child { border-bottom: 0; }
+
+.avatar {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 46px; height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out;
+}
+.avatar:disabled { cursor: default; }
+.avatar:not(:disabled):active { transform: scale(.95); }
+.avatar:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.avatar-face {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px var(--gold-line);
+  color: var(--gold-deep);
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+.avatar-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam {
+  position: absolute;
+  right: -2px; bottom: -2px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--gold-line);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.cam .glyph { width: 11px; height: 11px; }
+body:not(.is-admin) .cam { display: none; }
+
+.info { flex: 1; min-width: 0; }
+.nameline { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.name {
+  font-family: Hahmlet, 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.role {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  background: var(--gold-wash);
+  color: var(--gold-deep);
+  font-family: Pretendard, -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.role.chair { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.metag {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--gold-deep);
+  color: var(--card);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: block; flex: none; }
+.tag.warn { color: var(--warn); }
+.tag.ok { color: var(--ok); }
+
+.phonebtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 1px 0 0 -2px;
+  padding: 2px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.phonebtn::before { content: ""; position: absolute; inset: -11px -8px -11px -6px; }
+.phonebtn:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
+.phonebtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+.phonebtn:not(:disabled):active { background: var(--gold-wash); }
+.phonebtn.is-missing { color: var(--warn); font-weight: 700; }
+.phonebtn.is-warn { color: var(--warn); font-weight: 600; }
+.phonebtn .editmark { width: 13px; height: 13px; color: var(--ink-3); opacity: .85; }
+body:not(.is-admin) .editmark { display: none; }
+
+/* 상세 정보: 비어 있으면 숨김 */
+.xlines { margin-top: 3px; display: grid; gap: 2px; }
+.xrow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.xtitle { color: var(--gold-deep); font-weight: 700; }
+.xsep { color: var(--gold); opacity: .6; }
+.xcompany { color: var(--ink-2); font-weight: 600; }
+.xaddr { display: flex; align-items: flex-start; gap: 5px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.xlabel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 4px;
+  border: 1px solid var(--gold-line);
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.xval { min-width: 0; overflow-wrap: anywhere; }
+
+.acts { flex: none; display: flex; gap: 6px; }
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.cbtn.telbtn { color: var(--navy); border-color: var(--navy-line); }
+.cbtn:active { transform: scale(.96); background: var(--gold-wash); }
+.cbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+.empty {
+  margin: 10px 2px 6px;
+  padding: 14px 12px;
+  border: 1px dashed var(--gold-line);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* Board */
+.board-grid { display: grid; gap: 14px; align-items: start; }
+.chead { display: flex; align-items: flex-start; gap: 9px; padding: 4px 2px 12px; }
+.chead .sec-seal { margin-top: 2px; }
+.ctitle { min-width: 0; }
+.ctitle h2 {
+  margin: 0;
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+.ctitle p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+
+.form { display: grid; gap: 8px; margin: 0 2px 12px; }
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  background-color: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  transition: box-shadow 120ms ease-out, border-color 120ms ease-out;
+}
+.field::placeholder { color: var(--ink-3); opacity: .85; }
+.field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-wash); }
+textarea.field { resize: none; min-height: 72px; display: block; }
+input[type="date"].field { display: block; min-height: 48px; }
+input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
+
+.pinopt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.box {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 26px; height: 26px;
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  transition: transform 120ms ease-out;
+}
+.check {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.tick {
+  position: absolute;
+  inset: -1.5px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.tick::after {
+  content: "";
+  width: 13px; height: 7px;
+  border-left: 2.5px solid var(--on-navy);
+  border-bottom: 2.5px solid var(--on-navy);
+  transform: translateY(-1.5px) rotate(-45deg) scale(.4);
+  opacity: 0;
+  transition: transform 140ms ease-out, opacity 120ms ease-out;
+}
+.check:checked ~ .tick { background: var(--navy); }
+.check:checked ~ .tick::after { opacity: 1; transform: translateY(-1.5px) rotate(-45deg) scale(1); }
+.check:focus-visible ~ .tick { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+.primary {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--on-navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.primary:active { transform: scale(.97); }
+.primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.formerr { margin: -2px 4px 0; font-size: 13px; line-height: 1.4; color: var(--alert); }
+
+.seg { display: flex; gap: 6px; }
+.segbtn {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+.segbtn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.segbtn:active { transform: scale(.97); }
+.segbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* Notice & schedule lists */
+.notices, .scheds { list-style: none; margin: 0; padding: 0; }
+.nitem { padding: 6px 2px; border-top: 1px solid var(--gold-line-soft); }
+.nitem:first-child { border-top: 0; }
+.nrow { display: flex; align-items: flex-start; gap: 4px; }
+.ntext { flex: 1; min-width: 0; padding: 4px 0 4px 2px; }
+.ntitleline { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.ntitle { font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+.nbody { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nacts { flex: none; display: flex; gap: 6px; }
+
+.sitem { display: flex; align-items: center; gap: 2px; padding: 0 2px; border-top: 1px solid var(--gold-line-soft); }
+.sitem:first-child { border-top: 0; }
+.srow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 7px 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sbody { flex: 1; min-width: 0; display: block; }
+.sline { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 6px; font-size: 12.5px; line-height: 1.35; color: var(--ink-3); }
+.ssep { color: var(--gold); opacity: .65; }
+.kind { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.kdot { width: 7px; height: 7px; border-radius: 50%; display: block; flex: none; }
+.kind.class .kdot { background: var(--navy); }
+.kind.meet .kdot { background: var(--gold); }
+.stitleline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; margin-top: 1px; }
+.stitle {
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.sprof { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--ink-2); }
+.sitem .tag { flex: none; }
+
+/* 관리자 전용: 배포용 파일 상자 */
+.distbox {
+  margin-top: 14px;
+  padding: 16px 14px;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  background: var(--gold-wash);
+}
+.distbox h3 { margin: 0 0 6px; font-family: Hahmlet, 'Nanum Myeongjo', serif; font-size: 16.5px; font-weight: 700; }
+.distbox p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.distbox .primary { width: 100%; }
+
+/* 안내 쪽지 (원우 배포용 파일) */
+.installnote {
+  margin-top: 14px;
+  padding: 14px 14px 12px;
+  border: 1px dashed var(--gold-line);
+  border-radius: 10px;
+}
+.installnote h3 { margin: 0 0 4px; font-family: Hahmlet, 'Nanum Myeongjo', serif; font-size: 15.5px; font-weight: 700; }
+.installnote p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.installnote b { color: var(--ink-2); font-weight: 700; }
+.storage-warn { margin-top: 6px; color: var(--warn); font-weight: 600; }
+
+/* Footer */
+.pagefoot { padding: 22px 0 8px; text-align: center; }
+.pagefoot .foot-rule { display: block; width: 24px; height: 1px; margin: 0 auto 8px; background: var(--gold-line); }
+.foot-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+.admin-entry { display: inline-flex; align-items: center; }
+.foot-dot { margin: 0 2px; opacity: .6; }
+.foot-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--gold-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.foot-admin:active { background: var(--gold-wash); }
+.foot-admin:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* Photo & phone sheets */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(20, 14, 6, .48);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.sheet-backdrop.is-open { opacity: 1; }
+.sheet {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background-color: var(--card);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .22);
+  transform: translateY(14px);
+  transition: transform 180ms ease-out;
+}
+.sheet-backdrop.is-open .sheet { transform: none; }
+.sheet-title { margin: 2px 4px 2px; font-family: Hahmlet, 'Nanum Myeongjo', serif; font-size: 16.5px; font-weight: 700; text-align: center; }
+.sheet-sub { margin: 0 4px 4px; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); text-align: center; }
+.flabel { margin: 4px 3px -4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--gold-deep); }
+.sheetbtn {
+  min-height: 48px;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.sheetbtn:active { transform: scale(.97); }
+.sheetbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.sheetbtn.primary { background: var(--navy); border-color: var(--navy); color: var(--on-navy); font-weight: 700; }
+.sheetbtn.danger { color: var(--alert); border-color: rgba(153, 48, 31, .35); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  pointer-events: none;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+.vh { position: fixed; left: -2px; top: -2px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Wide layout */
+@media (min-width: 760px) {
+  html[data-wide] .wrap { max-width: 1040px; padding-left: 24px; padding-right: 24px; }
+  html[data-wide] .top { padding-top: calc(26px + env(safe-area-inset-top)); }
+  html[data-wide] h1 { font-size: 23px; }
+  html[data-wide] .tab { padding: 0 18px; font-size: 16px; }
+  html[data-wide] .contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  html[data-wide] .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  html[data-wide] .sheet-backdrop { align-items: center; padding-bottom: 12px; }
+  html[data-wide] .cover-logo { margin-top: clamp(40px, 10vh, 100px); }
+  html[data-wide] .cover-logo img { width: 190px; }
+  html[data-wide] .cover-class { font-size: 28px; }
+  html[data-wide] .cover-name { font-size: 78px; }
+  html[data-wide] .cover-frame { inset: 20px 20px 20px 44px; }
+  html[data-wide] .cover { padding-left: calc(56px + env(safe-area-inset-left)); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .cover-logo img {
+    background: #F6F1E6;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .7);
+  }
+  .brand-logo {
+    background: #F6F1E6;
+    border-radius: 6px;
+    padding: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- 원우 전용 입장 잠금 ---------- */
+html.kgu-unlocked .lock { display: none !important; }
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(30px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)) calc(38px + env(safe-area-inset-left));
+  background-color: var(--paper);
+  background-image:
+    var(--hanji),
+    radial-gradient(120% 70% at 50% 0%, var(--cover-light) 0%, rgba(255, 251, 240, 0) 60%),
+    linear-gradient(180deg, rgba(140, 106, 58, .07) 0%, rgba(140, 106, 58, 0) 28%, var(--cover-low) 100%);
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+  transition: opacity 280ms ease-out, transform 280ms ease-out;
+}
+.lock.is-leaving { opacity: 0; transform: scale(1.015); pointer-events: none; }
+.lock.is-shaking { animation: lockShake 320ms ease-in-out; }
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.lock-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8vh 0 6vh;
+}
+.lock-logo { display: inline-flex; align-items: center; justify-content: center; }
+.lock-logo img { display: block; width: clamp(118px, 34vw, 154px); height: auto; }
+.lock-title {
+  margin: clamp(22px, 4vh, 36px) 0 0;
+  font-size: clamp(22px, 6.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.lock-title-b {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(34px, 10vw, 44px);
+  letter-spacing: .08em;
+  color: var(--navy);
+}
+.lock-desc { margin: 10px 0 0; font-size: 13.5px; letter-spacing: .02em; color: var(--ink-3); }
+.lock-form {
+  width: 100%;
+  max-width: 300px;
+  margin-top: clamp(26px, 4.6vh, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+}
+.lock-label {
+  display: block;
+  margin-bottom: 8px;
+  padding-left: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+}
+.lock-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-align: center;
+  box-shadow: var(--sheet-shadow);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lock-input::placeholder { color: var(--ink-3); opacity: .55; letter-spacing: .08em; font-size: 15px; font-weight: 500; }
+.lock-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-line); }
+.lock-err { margin: 10px 4px 0; font-size: 12.5px; color: var(--alert); }
+.lock-btn {
+  margin-top: 14px;
+  height: 52px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0A4587 0%, #003876 100%);
+  color: #FBF8F1;
+  font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -14px rgba(0, 40, 88, .7), inset 0 1px 0 rgba(255, 255, 255, .14);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.lock-btn:active { transform: translateY(1px); filter: brightness(1.06); }
+.lock-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.lock-foot { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  .lock { transition: none !important; }
+  .lock.is-shaking { animation: none !important; }
+}
+</style>
+<script>
+/* 원우 전용 입장 잠금: 이미 한 번 들어온 기기면 바로 표지 */
+try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement.classList.add('kgu-unlocked'); } catch (e) {}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="glyph-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="glyph-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="glyph-camera" viewBox="0 0 24 24"><path d="M4.2 8.8h3.1l1.4-2.3h6.6l1.4 2.3h3.1v9.6H4.2z"/><circle cx="12" cy="13.6" r="3.1"/></symbol>
+    <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2L15.8 5l3.2 3.2L8.7 18.5z"/><path d="M13.6 7.2l3.2 3.2"/></symbol>
+    <symbol id="glyph-flag" viewBox="0 0 24 24"><path d="M6 4.5v15"/><path d="M6 5h11l-2.4 3.3L17 11.5H6"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 4.5h5M7.5 7l.8 12h7.4l.8-12M10.3 10v6M13.7 10v6"/></symbol>
+  </defs>
+</svg>
+
+<!-- 원우 전용 입장 잠금 -->
+<div id="lock" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <span class="cover-spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="cover-frame" aria-hidden="true"></span>
+  <div class="lock-inner">
+    <div class="lock-logo">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9IjU3Ny40NTc2NCIgaGVpZ2h0PSI0MDIuNTUwMjkiIHZpZXdCb3g9IjAgMCAxNTIuNzg1NjYgMTA2LjUwODEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMC44NjQ0NzksLTUzLjM5OTMxNykiPgogPHBhdGggZD0ibSAxNjguODEwODEsNzAuNTczODA3IHYgNzEuOTEzNTQzIGwgMTIuMTkzNSwxNC43NzQyMyBWIDU2LjA0NTE1IFoiIHN0eWxlPSJmaWxsOiMxYWFlNTk7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDEyOS40MDkxNCw3Ny43MjQwNjUgMzkuNDAxNjcsLTcuMTUwMjU4IDEyLjE5MzUsLTE0LjUyODY1NyAtNjMuMzQwODYsMTEuOTQ1MTk3IHoiIHN0eWxlPSJmaWxsOiNmNjg3MTI7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJNIDEyOS40MDkxNCw4Ny4yMDI3NzEgViA3Ny43MjQwNjUgTCAxMTcuNjYzNDUsNjcuOTkwMzQ3IFYgODcuMjAyNzcxIFoiIHN0eWxlPSJmaWxsOiNmMTQ3MWQ7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDMzLjUxMDMxMiw5MS40NTkxOSBoIDkuMDk2NTU3IHYgMTIuNjMxNjQgaCAwLjA5NjI3IEwgNTIuOTc1NTMsOTEuNDU5MTkgaCAxMC45NTgwMDYgbCAtMTIuNjIwODI4LDE0LjQwODUzIDEzLjU5NzAxOSwxNi41MzMxNCBIIDUzLjMxNjc3MyBMIDQyLjcwMzE0MiwxMDguMzQ2MzggaCAtMC4wOTYyNyB2IDE0LjA1NDQ4IGggLTkuMDk2NTU3IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDg3Ljk1MDk5Myw5MC45Mjc5MzEgYyAtMTIuNTIyNTc0LDAgLTIxLjU3MTE3Niw0LjQ3NTAyOCAtMjEuNTcxMTc2LDE2LjEzMzIwOSAwLDExLjcwNDk5IDEwLjUxNjI1MSwxNS44NzIzNSAxOS42MTYxMjMsMTUuODcyMzUgMy4xMjk4MjYsMCA3LjQzNDM3OCwtMC4wODgxIDEzLjIwNDU1MywtMS40MTg4MSB2IC0xNS44NzUwMyBoIC04LjgwNTUyMiB2IDEwLjY0NDIzIGMgLTAuODI4MzcyLDAuMzUyNzEgLTIuMDA0MDIsMC41MjkwNCAtMy4yMjM3OTgsMC41MjkwNCAtNi42NTM2MzgsMCAtMTEuMzk5OTQ1LC0zLjY3NTY5IC0xMS4zOTk5NDUsLTkuNzUxNzggMCwtNy4yMjM1NzggNi4wNjU0NDYsLTEwLjAxNjIyMSAxMy40NDkyLC0xMC4wMTYyMjEgMy43MzE5MjksMCA3LjcyMTgxOCwxLjI5NzM0NSA5Ljk4MDA2NSwyLjUxMjg0NiB2IC02LjkzMjU2MyBjIC0yLjgzNjMwNiwtMS4wMDA0NjkgLTguMDUzODAyLC0xLjY5NzI3MSAtMTEuMjQ5NSwtMS42OTcyNzEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6MC40NjA2NDEiLz4KIDxwYXRoIGQ9Im0gMTM4LjUxNzM2LDExMC42NTMxOCBjIDAsOC40Njc4NyAtNi4wNjU5NSwxMi4yODAzMSAtMTQuOTY5MDQsMTIuMjgwMzEgLTguOTA0ODgsMCAtMTQuOTY4ODEsLTMuODEyNDQgLTE0Ljk2ODgxLC0xMi4yODAzMSBWIDkxLjQ1OTE5IGggOS4wOTYxIHYgMTcuODE4MzcgYyAwLDQuMDc5MTcgMS4yMjM3OCw3LjUzNTM2IDUuODcyNzEsNy41MzUzNiA0LjY0NTk4LDAgNS44NjczMywtMy40NTYxOSA1Ljg2NzMzLC03LjUzNTM2IFYgOTEuNDU5MTkgaCA5LjEwMTcxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDE2OC44MTA4MSwxNDIuNDg3MzUgLTM5LjQwMTY3LC02LjkwMjQ0IHYgLTguMzQ1NTIgaCAtMTEuNzQ1NjkgdiAxOC4wODM3NiBsIDYzLjM0MDg2LDExLjkzODQzIHoiIHN0eWxlPSJmaWxsOiMyMDU2YWU7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CjwvZz4KPC9zdmc+" alt="경기대학교(KGU) 로고" width="150" height="105">
+    </div>
+    <h1 class="lock-title serif" id="lockTitle"><span class="lock-title-a">경기대 AMP 13기</span> <span class="lock-title-b">원우수첩</span></h1>
+    <p class="lock-desc">원우 전용 페이지입니다</p>
+    <form class="lock-form" id="lockForm" novalidate>
+      <label class="lock-label" for="lockCode">입장 비밀번호</label>
+      <input class="lock-input" id="lockCode" name="lockCode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="숫자 4자리" aria-describedby="lockErr">
+      <p class="lock-err" id="lockErr" role="alert" hidden>비밀번호가 맞지 않아요. 다시 확인해 주세요.</p>
+      <button class="lock-btn" id="lockBtn" type="submit">들어가기</button>
+    </form>
+  </div>
+  <p class="lock-foot">제작 · 단비마음</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var lockEl = document.getElementById('lock');
+  if (!lockEl) return;
+  var KEY = 'kgu.unlocked';
+  var PASS = '1313';
+  var input = document.getElementById('lockCode');
+  var form = document.getElementById('lockForm');
+  var err = document.getElementById('lockErr');
+
+  function hideLock() {
+    lockEl.classList.add('is-leaving');
+    setTimeout(function () {
+      lockEl.hidden = true;
+      lockEl.classList.remove('is-leaving');
+    }, 280);
+    var cover = document.getElementById('cover');
+    if (cover && typeof cover.focus === 'function') {
+      try { cover.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var value = (input.value || '').trim();
+    if (value === PASS) {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      document.documentElement.classList.add('kgu-unlocked');
+      err.hidden = true;
+      input.value = '';
+      hideLock();
+      return;
+    }
+    err.hidden = false;
+    try { input.select(); } catch (e) {}
+    lockEl.classList.remove('is-shaking');
+    void lockEl.offsetWidth;
+    lockEl.classList.add('is-shaking');
+  });
+
+  input.addEventListener('input', function () {
+    if (!err.hidden) err.hidden = true;
+  });
+})();
+</script>
+
+<!-- 표지 (첫 장) -->
+<div id="cover" class="cover" role="button" tabindex="0" aria-label="경기대 AMP 13기 원우수첩 표지. 탭하면 펼쳐집니다.">
+  <span class="cover-spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="cover-frame" aria-hidden="true"></span>
+  <div class="cover-inner">
+    <div class="cover-logo">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9IjU3Ny40NTc2NCIgaGVpZ2h0PSI0MDIuNTUwMjkiIHZpZXdCb3g9IjAgMCAxNTIuNzg1NjYgMTA2LjUwODEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMC44NjQ0NzksLTUzLjM5OTMxNykiPgogPHBhdGggZD0ibSAxNjguODEwODEsNzAuNTczODA3IHYgNzEuOTEzNTQzIGwgMTIuMTkzNSwxNC43NzQyMyBWIDU2LjA0NTE1IFoiIHN0eWxlPSJmaWxsOiMxYWFlNTk7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDEyOS40MDkxNCw3Ny43MjQwNjUgMzkuNDAxNjcsLTcuMTUwMjU4IDEyLjE5MzUsLTE0LjUyODY1NyAtNjMuMzQwODYsMTEuOTQ1MTk3IHoiIHN0eWxlPSJmaWxsOiNmNjg3MTI7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJNIDEyOS40MDkxNCw4Ny4yMDI3NzEgViA3Ny43MjQwNjUgTCAxMTcuNjYzNDUsNjcuOTkwMzQ3IFYgODcuMjAyNzcxIFoiIHN0eWxlPSJmaWxsOiNmMTQ3MWQ7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDMzLjUxMDMxMiw5MS40NTkxOSBoIDkuMDk2NTU3IHYgMTIuNjMxNjQgaCAwLjA5NjI3IEwgNTIuOTc1NTMsOTEuNDU5MTkgaCAxMC45NTgwMDYgbCAtMTIuNjIwODI4LDE0LjQwODUzIDEzLjU5NzAxOSwxNi41MzMxNCBIIDUzLjMxNjc3MyBMIDQyLjcwMzE0MiwxMDguMzQ2MzggaCAtMC4wOTYyNyB2IDE0LjA1NDQ4IGggLTkuMDk2NTU3IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDg3Ljk1MDk5Myw5MC45Mjc5MzEgYyAtMTIuNTIyNTc0LDAgLTIxLjU3MTE3Niw0LjQ3NTAyOCAtMjEuNTcxMTc2LDE2LjEzMzIwOSAwLDExLjcwNDk5IDEwLjUxNjI1MSwxNS44NzIzNSAxOS42MTYxMjMsMTUuODcyMzUgMy4xMjk4MjYsMCA3LjQzNDM3OCwtMC4wODgxIDEzLjIwNDU1MywtMS40MTg4MSB2IC0xNS44NzUwMyBoIC04LjgwNTUyMiB2IDEwLjY0NDIzIGMgLTAuODI4MzcyLDAuMzUyNzEgLTIuMDA0MDIsMC41MjkwNCAtMy4yMjM3OTgsMC41MjkwNCAtNi42NTM2MzgsMCAtMTEuMzk5OTQ1LC0zLjY3NTY5IC0xMS4zOTk5NDUsLTkuNzUxNzggMCwtNy4yMjM1NzggNi4wNjU0NDYsLTEwLjAxNjIyMSAxMy40NDkyLC0xMC4wMTYyMjEgMy43MzE5MjksMCA3LjcyMTgxOCwxLjI5NzM0NSA5Ljk4MDA2NSwyLjUxMjg0NiB2IC02LjkzMjU2MyBjIC0yLjgzNjMwNiwtMS4wMDA0NjkgLTguMDUzODAyLC0xLjY5NzI3MSAtMTEuMjQ5NSwtMS42OTcyNzEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6MC40NjA2NDEiLz4KIDxwYXRoIGQ9Im0gMTM4LjUxNzM2LDExMC42NTMxOCBjIDAsOC40Njc4NyAtNi4wNjU5NSwxMi4yODAzMSAtMTQuOTY5MDQsMTIuMjgwMzEgLTguOTA0ODgsMCAtMTQuOTY4ODEsLTMuODEyNDQgLTE0Ljk2ODgxLC0xMi4yODAzMSBWIDkxLjQ1OTE5IGggOS4wOTYxIHYgMTcuODE4MzcgYyAwLDQuMDc5MTcgMS4yMjM3OCw3LjUzNTM2IDUuODcyNzEsNy41MzUzNiA0LjY0NTk4LDAgNS44NjczMywtMy40NTYxOSA1Ljg2NzMzLC03LjUzNTM2IFYgOTEuNDU5MTkgaCA5LjEwMTcxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDE2OC44MTA4MSwxNDIuNDg3MzUgLTM5LjQwMTY3LC02LjkwMjQ0IHYgLTguMzQ1NTIgaCAtMTEuNzQ1NjkgdiAxOC4wODM3NiBsIDYzLjM0MDg2LDExLjkzODQzIHoiIHN0eWxlPSJmaWxsOiMyMDU2YWU7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CjwvZz4KPC9zdmc+" alt="경기대학교(KGU) 로고" width="170" height="119">
+    </div>
+    <div class="cover-title">
+      <p class="cover-class">경기대 AMP 13기</p>
+      <span class="cover-rule" aria-hidden="true"></span>
+      <p class="cover-name">원우수첩</p>
+      <span class="cover-seal" aria-hidden="true"><span>단</span><span>비</span><span>마</span><span>음</span></span>
+    </div>
+    <div class="cover-foot">
+      <p class="cover-made">제작 · 단비마음</p>
+      <span class="cover-open">탭해서 펼치기 <svg class="glyph" aria-hidden="true"><use href="#glyph-right"></use></svg></span>
+    </div>
+  </div>
+</div>
+
+<!-- 본문 -->
+<div id="app" class="app" hidden>
+
+<header class="wrap top">
+  <div class="brand">
+    <img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9IjU3Ny40NTc2NCIgaGVpZ2h0PSI0MDIuNTUwMjkiIHZpZXdCb3g9IjAgMCAxNTIuNzg1NjYgMTA2LjUwODEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMC44NjQ0NzksLTUzLjM5OTMxNykiPgogPHBhdGggZD0ibSAxNjguODEwODEsNzAuNTczODA3IHYgNzEuOTEzNTQzIGwgMTIuMTkzNSwxNC43NzQyMyBWIDU2LjA0NTE1IFoiIHN0eWxlPSJmaWxsOiMxYWFlNTk7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDEyOS40MDkxNCw3Ny43MjQwNjUgMzkuNDAxNjcsLTcuMTUwMjU4IDEyLjE5MzUsLTE0LjUyODY1NyAtNjMuMzQwODYsMTEuOTQ1MTk3IHoiIHN0eWxlPSJmaWxsOiNmNjg3MTI7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJNIDEyOS40MDkxNCw4Ny4yMDI3NzEgViA3Ny43MjQwNjUgTCAxMTcuNjYzNDUsNjcuOTkwMzQ3IFYgODcuMjAyNzcxIFoiIHN0eWxlPSJmaWxsOiNmMTQ3MWQ7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDMzLjUxMDMxMiw5MS40NTkxOSBoIDkuMDk2NTU3IHYgMTIuNjMxNjQgaCAwLjA5NjI3IEwgNTIuOTc1NTMsOTEuNDU5MTkgaCAxMC45NTgwMDYgbCAtMTIuNjIwODI4LDE0LjQwODUzIDEzLjU5NzAxOSwxNi41MzMxNCBIIDUzLjMxNjc3MyBMIDQyLjcwMzE0MiwxMDguMzQ2MzggaCAtMC4wOTYyNyB2IDE0LjA1NDQ4IGggLTkuMDk2NTU3IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDg3Ljk1MDk5Myw5MC45Mjc5MzEgYyAtMTIuNTIyNTc0LDAgLTIxLjU3MTE3Niw0LjQ3NTAyOCAtMjEuNTcxMTc2LDE2LjEzMzIwOSAwLDExLjcwNDk5IDEwLjUxNjI1MSwxNS44NzIzNSAxOS42MTYxMjMsMTUuODcyMzUgMy4xMjk4MjYsMCA3LjQzNDM3OCwtMC4wODgxIDEzLjIwNDU1MywtMS40MTg4MSB2IC0xNS44NzUwMyBoIC04LjgwNTUyMiB2IDEwLjY0NDIzIGMgLTAuODI4MzcyLDAuMzUyNzEgLTIuMDA0MDIsMC41MjkwNCAtMy4yMjM3OTgsMC41MjkwNCAtNi42NTM2MzgsMCAtMTEuMzk5OTQ1LC0zLjY3NTY5IC0xMS4zOTk5NDUsLTkuNzUxNzggMCwtNy4yMjM1NzggNi4wNjU0NDYsLTEwLjAxNjIyMSAxMy40NDkyLC0xMC4wMTYyMjEgMy43MzE5MjksMCA3LjcyMTgxOCwxLjI5NzM0NSA5Ljk4MDA2NSwyLjUxMjg0NiB2IC02LjkzMjU2MyBjIC0yLjgzNjMwNiwtMS4wMDA0NjkgLTguMDUzODAyLC0xLjY5NzI3MSAtMTEuMjQ5NSwtMS42OTcyNzEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6MC40NjA2NDEiLz4KIDxwYXRoIGQ9Im0gMTM4LjUxNzM2LDExMC42NTMxOCBjIDAsOC40Njc4NyAtNi4wNjU5NSwxMi4yODAzMSAtMTQuOTY5MDQsMTIuMjgwMzEgLTguOTA0ODgsMCAtMTQuOTY4ODEsLTMuODEyNDQgLTE0Ljk2ODgxLC0xMi4yODAzMSBWIDkxLjQ1OTE5IGggOS4wOTYxIHYgMTcuODE4MzcgYyAwLDQuMDc5MTcgMS4yMjM3OCw3LjUzNTM2IDUuODcyNzEsNy41MzUzNiA0LjY0NTk4LDAgNS44NjczMywtMy40NTYxOSA1Ljg2NzMzLC03LjUzNTM2IFYgOTEuNDU5MTkgaCA5LjEwMTcxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CiA8cGF0aCBkPSJtIDE2OC44MTA4MSwxNDIuNDg3MzUgLTM5LjQwMTY3LC02LjkwMjQ0IHYgLTguMzQ1NTIgaCAtMTEuNzQ1NjkgdiAxOC4wODM3NiBsIDYzLjM0MDg2LDExLjkzODQzIHoiIHN0eWxlPSJmaWxsOiMyMDU2YWU7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuNDYwNjQxIi8+CjwvZz4KPC9zdmc+" alt="" width="38" height="26">
+    <div>
+      <h1>경기대 AMP 13기 원우수첩</h1>
+      <p class="sub">임원진 8명 · 원우 22명</p>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="원우수첩 메뉴">
+      <button class="tab backtab" type="button" id="backCover" aria-label="표지로 돌아가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-left"></use></svg>표지</button>
+      <button class="tab" type="button" data-tab="contacts" aria-pressed="true">연락처<span class="cnt">30</span></button>
+      <button class="tab" type="button" data-tab="board" aria-pressed="false">공지 · 수업 · 모임</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="adminbar admin-only" id="adminBar" hidden>
+    <span>관리자 모드 · 바뀐 내용은 이 기기에 저장돼요</span>
+    <button type="button" id="adminExit">잠그기</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 연락처: 임원진 상단 · 원우 하단 -->
+  <section class="panel" data-panel="contacts" aria-label="연락처">
+    <div class="paper">
+      <div class="searchbar">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="이름이나 전화번호로 찾기" aria-label="원우 검색">
+        <button id="qclear" type="button" class="iconbtn" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <p class="count" id="contactCount">임원진 8명 · 원우 22명 · 총 30명</p>
+
+      <div class="group" id="groupExec">
+        <div class="sec-head">
+          <span class="sec-seal" aria-hidden="true">임</span>
+          <h2 class="sec-name">임원진</h2>
+          <span class="sec-count">8명</span>
+          <span class="sec-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="contacts" id="contactsExec">
+<li class="contact" data-n="26" data-name="배성재" data-role="회장" data-section="exec" data-default-phone="" data-default-display="" data-note="">
+          <button class="avatar" type="button" data-n="26" data-name="배성재" aria-label="배성재 사진 추가" disabled>
+            <span class="avatar-face">배</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">배성재</span>
+              <span class="role chair">회장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-missing" type="button" data-n="26" aria-label="배성재 전화번호 입력" disabled>
+              <span class="phone-text">번호 입력 필요</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts" hidden>
+            <a class="cbtn telbtn" href="#" aria-label="배성재 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="#" data-phone="" aria-label="배성재에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="22" data-name="정인호" data-role="수석부회장" data-section="exec" data-default-phone="01037012487" data-default-display="010-3701-2487" data-note="">
+          <button class="avatar" type="button" data-n="22" data-name="정인호" aria-label="정인호 사진 추가" disabled>
+            <span class="avatar-face">정</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">정인호</span>
+              <span class="role">수석부회장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="22" aria-label="정인호 전화번호 수정" disabled>
+              <span class="phone-text">010-3701-2487</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01037012487" aria-label="정인호 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01037012487" data-phone="010-3701-2487" aria-label="정인호에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="24" data-name="허리키" data-role="부회장" data-section="exec" data-default-phone="01080380000" data-default-display="010-8038-0000" data-note="">
+          <button class="avatar" type="button" data-n="24" data-name="허리키" aria-label="허리키 사진 추가" disabled>
+            <span class="avatar-face">허</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">허리키</span>
+              <span class="role">부회장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="24" aria-label="허리키 전화번호 수정" disabled>
+              <span class="phone-text">010-8038-0000</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01080380000" aria-label="허리키 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01080380000" data-phone="010-8038-0000" aria-label="허리키에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="23" data-name="진정화" data-role="부회장" data-section="exec" data-default-phone="01043605777" data-default-display="010-4360-5777" data-note="">
+          <button class="avatar" type="button" data-n="23" data-name="진정화" aria-label="진정화 사진 추가" disabled>
+            <span class="avatar-face">진</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">진정화</span>
+              <span class="role">부회장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="23" aria-label="진정화 전화번호 수정" disabled>
+              <span class="phone-text">010-4360-5777</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01043605777" aria-label="진정화 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01043605777" data-phone="010-4360-5777" aria-label="진정화에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="27" data-name="김대관" data-role="사무총장" data-section="exec" data-default-phone="" data-default-display="" data-note="">
+          <button class="avatar" type="button" data-n="27" data-name="김대관" aria-label="김대관 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김대관</span>
+              <span class="role">사무총장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-missing" type="button" data-n="27" aria-label="김대관 전화번호 입력" disabled>
+              <span class="phone-text">번호 입력 필요</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts" hidden>
+            <a class="cbtn telbtn" href="#" aria-label="김대관 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="#" data-phone="" aria-label="김대관에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="19" data-name="이현화" data-role="사무차장" data-section="exec" data-default-phone="01038952119" data-default-display="010-3895-2119" data-note="">
+          <button class="avatar" type="button" data-n="19" data-name="이현화" aria-label="이현화 사진 추가" disabled>
+            <span class="avatar-face">이</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">이현화</span>
+              <span class="role">사무차장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="19" aria-label="이현화 전화번호 수정" disabled>
+              <span class="phone-text">010-3895-2119</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01038952119" aria-label="이현화 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01038952119" data-phone="010-3895-2119" aria-label="이현화에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="28" data-name="최화숙" data-role="재무총장" data-section="exec" data-default-phone="" data-default-display="" data-note="">
+          <button class="avatar" type="button" data-n="28" data-name="최화숙" aria-label="최화숙 사진 추가" disabled>
+            <span class="avatar-face">최</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">최화숙</span>
+              <span class="role">재무총장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-missing" type="button" data-n="28" aria-label="최화숙 전화번호 입력" disabled>
+              <span class="phone-text">번호 입력 필요</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts" hidden>
+            <a class="cbtn telbtn" href="#" aria-label="최화숙 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="#" data-phone="" aria-label="최화숙에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="29" data-name="유수현" data-role="재무차장" data-section="exec" data-default-phone="" data-default-display="" data-note="">
+          <button class="avatar" type="button" data-n="29" data-name="유수현" aria-label="유수현 사진 추가" disabled>
+            <span class="avatar-face">유</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">유수현</span>
+              <span class="role">재무차장</span>
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-missing" type="button" data-n="29" aria-label="유수현 전화번호 입력" disabled>
+              <span class="phone-text">번호 입력 필요</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts" hidden>
+            <a class="cbtn telbtn" href="#" aria-label="유수현 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="#" data-phone="" aria-label="유수현에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        </ul>
+      </div>
+
+      <div class="group" id="groupMember">
+        <div class="sec-head">
+          <span class="sec-seal" aria-hidden="true">우</span>
+          <h2 class="sec-name">원우</h2>
+          <span class="sec-count">22명</span>
+          <span class="sec-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="contacts" id="contactsMember">
+<li class="contact" data-n="1" data-name="금미경" data-role="" data-section="member" data-default-phone="01031218478" data-default-display="010-3121-8478" data-note="">
+          <button class="avatar" type="button" data-n="1" data-name="금미경" aria-label="금미경 사진 추가" disabled>
+            <span class="avatar-face">금</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">금미경</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="1" aria-label="금미경 전화번호 수정" disabled>
+              <span class="phone-text">010-3121-8478</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01031218478" aria-label="금미경 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01031218478" data-phone="010-3121-8478" aria-label="금미경에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="2" data-name="김경숙" data-role="" data-section="member" data-default-phone="01099718861" data-default-display="010-9971-8861" data-note="">
+          <button class="avatar" type="button" data-n="2" data-name="김경숙" aria-label="김경숙 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김경숙</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="2" aria-label="김경숙 전화번호 수정" disabled>
+              <span class="phone-text">010-9971-8861</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01099718861" aria-label="김경숙 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01099718861" data-phone="010-9971-8861" aria-label="김경숙에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="30" data-name="김도연" data-role="" data-section="member" data-default-phone="" data-default-display="" data-note="">
+          <button class="avatar" type="button" data-n="30" data-name="김도연" aria-label="김도연 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김도연</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-missing" type="button" data-n="30" aria-label="김도연 전화번호 입력" disabled>
+              <span class="phone-text">번호 입력 필요</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts" hidden>
+            <a class="cbtn telbtn" href="#" aria-label="김도연 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="#" data-phone="" aria-label="김도연에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="3" data-name="김도하" data-role="" data-section="member" data-default-phone="01033901530" data-default-display="010-3390-1530" data-note="">
+          <button class="avatar" type="button" data-n="3" data-name="김도하" aria-label="김도하 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김도하</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="3" aria-label="김도하 전화번호 수정" disabled>
+              <span class="phone-text">010-3390-1530</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01033901530" aria-label="김도하 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01033901530" data-phone="010-3390-1530" aria-label="김도하에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="4" data-name="김라미" data-role="" data-section="member" data-default-phone="01073167732" data-default-display="010-7316-7732" data-note="">
+          <button class="avatar" type="button" data-n="4" data-name="김라미" aria-label="김라미 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김라미</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="4" aria-label="김라미 전화번호 수정" disabled>
+              <span class="phone-text">010-7316-7732</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01073167732" aria-label="김라미 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01073167732" data-phone="010-7316-7732" aria-label="김라미에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="5" data-name="김미경" data-role="" data-section="member" data-default-phone="01024395191" data-default-display="010-2439-5191" data-note="">
+          <button class="avatar" type="button" data-n="5" data-name="김미경" aria-label="김미경 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김미경</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="5" aria-label="김미경 전화번호 수정" disabled>
+              <span class="phone-text">010-2439-5191</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01024395191" aria-label="김미경 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01024395191" data-phone="010-2439-5191" aria-label="김미경에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="6" data-name="김상배" data-role="" data-section="member" data-default-phone="01052556230" data-default-display="010-5255-6230" data-note="">
+          <button class="avatar" type="button" data-n="6" data-name="김상배" aria-label="김상배 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김상배</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="6" aria-label="김상배 전화번호 수정" disabled>
+              <span class="phone-text">010-5255-6230</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01052556230" aria-label="김상배 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01052556230" data-phone="010-5255-6230" aria-label="김상배에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="7" data-name="김상원" data-role="" data-section="member" data-default-phone="01071631232" data-default-display="010-7163-1232" data-note="">
+          <button class="avatar" type="button" data-n="7" data-name="김상원" aria-label="김상원 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김상원</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="7" aria-label="김상원 전화번호 수정" disabled>
+              <span class="phone-text">010-7163-1232</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01071631232" aria-label="김상원 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01071631232" data-phone="010-7163-1232" aria-label="김상원에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="8" data-name="김세경" data-role="" data-section="member" data-default-phone="01027092357" data-default-display="010-2709-2357" data-note="">
+          <button class="avatar" type="button" data-n="8" data-name="김세경" aria-label="김세경 사진 추가" disabled>
+            <span class="avatar-face">김</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">김세경</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="8" aria-label="김세경 전화번호 수정" disabled>
+              <span class="phone-text">010-2709-2357</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01027092357" aria-label="김세경 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01027092357" data-phone="010-2709-2357" aria-label="김세경에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="9" data-name="박수웅" data-role="" data-section="member" data-default-phone="01091221980" data-default-display="010-9122-1980" data-note="">
+          <button class="avatar" type="button" data-n="9" data-name="박수웅" aria-label="박수웅 사진 추가" disabled>
+            <span class="avatar-face">박</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">박수웅</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="9" aria-label="박수웅 전화번호 수정" disabled>
+              <span class="phone-text">010-9122-1980</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01091221980" aria-label="박수웅 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01091221980" data-phone="010-9122-1980" aria-label="박수웅에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="10" data-name="박재우" data-role="" data-section="member" data-default-phone="0109991871" data-default-display="0109991871" data-note="confirm">
+          <button class="avatar" type="button" data-n="10" data-name="박재우" aria-label="박재우 사진 추가" disabled>
+            <span class="avatar-face">박</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">박재우</span>
+              
+              
+              <span class="tag warn" data-warn><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn is-warn" type="button" data-n="10" aria-label="박재우 전화번호 수정" disabled>
+              <span class="phone-text">0109991871</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:0109991871" aria-label="박재우 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:0109991871" data-phone="0109991871" aria-label="박재우에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="11" data-name="박태열" data-role="" data-section="member" data-default-phone="01071351888" data-default-display="010-7135-1888" data-note="">
+          <button class="avatar" type="button" data-n="11" data-name="박태열" aria-label="박태열 사진 추가" disabled>
+            <span class="avatar-face">박</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">박태열</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="11" aria-label="박태열 전화번호 수정" disabled>
+              <span class="phone-text">010-7135-1888</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01071351888" aria-label="박태열 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01071351888" data-phone="010-7135-1888" aria-label="박태열에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="12" data-name="서경옥" data-role="" data-section="member" data-default-phone="01087327252" data-default-display="010-8732-7252" data-note="">
+          <button class="avatar" type="button" data-n="12" data-name="서경옥" aria-label="서경옥 사진 추가" disabled>
+            <span class="avatar-face">서</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">서경옥</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="12" aria-label="서경옥 전화번호 수정" disabled>
+              <span class="phone-text">010-8732-7252</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01087327252" aria-label="서경옥 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01087327252" data-phone="010-8732-7252" aria-label="서경옥에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="13" data-name="안혁수" data-role="" data-section="member" data-default-phone="01024493015" data-default-display="010-2449-3015" data-note="">
+          <button class="avatar" type="button" data-n="13" data-name="안혁수" aria-label="안혁수 사진 추가" disabled>
+            <span class="avatar-face">안</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">안혁수</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="13" aria-label="안혁수 전화번호 수정" disabled>
+              <span class="phone-text">010-2449-3015</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01024493015" aria-label="안혁수 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01024493015" data-phone="010-2449-3015" aria-label="안혁수에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="14" data-name="양승호" data-role="" data-section="member" data-default-phone="01058310987" data-default-display="010-5831-0987" data-note="">
+          <button class="avatar" type="button" data-n="14" data-name="양승호" aria-label="양승호 사진 추가" disabled>
+            <span class="avatar-face">양</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">양승호</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="14" aria-label="양승호 전화번호 수정" disabled>
+              <span class="phone-text">010-5831-0987</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01058310987" aria-label="양승호 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01058310987" data-phone="010-5831-0987" aria-label="양승호에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="15" data-name="오장환" data-role="" data-section="member" data-default-phone="01020013105" data-default-display="010-2001-3105" data-note="">
+          <button class="avatar" type="button" data-n="15" data-name="오장환" aria-label="오장환 사진 추가" disabled>
+            <span class="avatar-face">오</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">오장환</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="15" aria-label="오장환 전화번호 수정" disabled>
+              <span class="phone-text">010-2001-3105</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01020013105" aria-label="오장환 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01020013105" data-phone="010-2001-3105" aria-label="오장환에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="16" data-name="이경화" data-role="" data-section="member" data-default-phone="01039253960" data-default-display="010-3925-3960" data-note="">
+          <button class="avatar" type="button" data-n="16" data-name="이경화" aria-label="이경화 사진 추가" disabled>
+            <span class="avatar-face">이</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">이경화</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="16" aria-label="이경화 전화번호 수정" disabled>
+              <span class="phone-text">010-3925-3960</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01039253960" aria-label="이경화 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01039253960" data-phone="010-3925-3960" aria-label="이경화에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="17" data-name="이단비" data-role="" data-section="member" data-default-phone="01088278514" data-default-display="010-8827-8514" data-note="">
+          <button class="avatar" type="button" data-n="17" data-name="이단비" aria-label="이단비 사진 추가" disabled>
+            <span class="avatar-face">이</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">이단비</span>
+              
+              <span class="metag">나</span>
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="17" aria-label="이단비 전화번호 수정" disabled>
+              <span class="phone-text">010-8827-8514</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01088278514" aria-label="이단비 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01088278514" data-phone="010-8827-8514" aria-label="이단비에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="18" data-name="이수나" data-role="" data-section="member" data-default-phone="01027079758" data-default-display="010-2707-9758" data-note="">
+          <button class="avatar" type="button" data-n="18" data-name="이수나" aria-label="이수나 사진 추가" disabled>
+            <span class="avatar-face">이</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">이수나</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="18" aria-label="이수나 전화번호 수정" disabled>
+              <span class="phone-text">010-2707-9758</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01027079758" aria-label="이수나 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01027079758" data-phone="010-2707-9758" aria-label="이수나에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="20" data-name="장병하" data-role="" data-section="member" data-default-phone="01035242934" data-default-display="010-3524-2934" data-note="">
+          <button class="avatar" type="button" data-n="20" data-name="장병하" aria-label="장병하 사진 추가" disabled>
+            <span class="avatar-face">장</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">장병하</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="20" aria-label="장병하 전화번호 수정" disabled>
+              <span class="phone-text">010-3524-2934</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01035242934" aria-label="장병하 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01035242934" data-phone="010-3524-2934" aria-label="장병하에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="21" data-name="전상현" data-role="" data-section="member" data-default-phone="01035779304" data-default-display="010-3577-9304" data-note="">
+          <button class="avatar" type="button" data-n="21" data-name="전상현" aria-label="전상현 사진 추가" disabled>
+            <span class="avatar-face">전</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">전상현</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="21" aria-label="전상현 전화번호 수정" disabled>
+              <span class="phone-text">010-3577-9304</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01035779304" aria-label="전상현 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01035779304" data-phone="010-3577-9304" aria-label="전상현에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        <li class="contact" data-n="25" data-name="홍혜선" data-role="" data-section="member" data-default-phone="01062897996" data-default-display="010-6289-7996" data-note="">
+          <button class="avatar" type="button" data-n="25" data-name="홍혜선" aria-label="홍혜선 사진 추가" disabled>
+            <span class="avatar-face">홍</span>
+            <span class="cam" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+          </button>
+          <div class="info">
+            <div class="nameline">
+              <span class="name">홍혜선</span>
+              
+              
+              <span class="tag warn" data-warn hidden><span class="dot"></span>번호 확인 필요</span>
+            </div>
+            <button class="phonebtn" type="button" data-n="25" aria-label="홍혜선 전화번호 수정" disabled>
+              <span class="phone-text">010-6289-7996</span>
+              <svg class="glyph editmark" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+            </button>
+            <div class="xlines" data-x hidden></div>
+          </div>
+          <div class="acts">
+            <a class="cbtn telbtn" href="tel:01062897996" aria-label="홍혜선 전화 걸기">전화</a>
+            <a class="cbtn smsbtn" href="sms:01062897996" data-phone="010-6289-7996" aria-label="홍혜선에게 문자 보내기">문자</a>
+          </div>
+        </li>
+        </ul>
+      </div>
+
+      <p class="empty" id="noContact" hidden>찾는 원우가 없어요. 이름이나 전화번호를 다시 확인해 보세요.</p>
+    </div>
+  </section>
+
+  <!-- 공지 · 수업 · 모임 -->
+  <section class="panel" data-panel="board" aria-label="공지, 수업, 모임" hidden>
+    <div class="board-grid">
+
+      <section class="paper" aria-labelledby="h-notice">
+        <header class="chead">
+          <span class="sec-seal" aria-hidden="true">공</span>
+          <div class="ctitle">
+            <h2 id="h-notice">중요 공지</h2>
+            <p>꼭 봐야 할 공지는 깃발로 고정해 둘 수 있어요</p>
+          </div>
+        </header>
+
+        <form class="form admin-only" id="noticeForm" novalidate hidden>
+          <input class="field" id="noticeTitle" type="text" maxlength="80" placeholder="공지 제목 (예: 12월 정기 모임 안내)" autocomplete="off" aria-label="공지 제목">
+          <textarea class="field" id="noticeBody" rows="2" maxlength="500" placeholder="공지 내용을 적어 주세요 (선택)" aria-label="공지 내용"></textarea>
+          <label class="pinopt">
+            <span class="box"><input class="check" id="noticePin" type="checkbox"><span class="tick" aria-hidden="true"></span></span>
+            <span>중요 공지로 고정</span>
+          </label>
+          <p class="formerr" id="noticeErr" role="alert" hidden></p>
+          <button class="primary" type="submit">공지 추가</button>
+        </form>
+
+        <ul class="notices" id="noticeList"></ul>
+        <p class="empty" id="noticeEmpty">아직 올라온 공지가 없어요.</p>
+      </section>
+
+      <section class="paper" aria-labelledby="h-sched">
+        <header class="chead">
+          <span class="sec-seal" aria-hidden="true">일</span>
+          <div class="ctitle">
+            <h2 id="h-sched">수업일 · 모임 체크</h2>
+            <p>참석한 일정은 체크해 두면 이 기기에 저장돼요</p>
+          </div>
+        </header>
+
+        <form class="form admin-only" id="schedForm" novalidate hidden>
+          <input class="field" id="schedDate" type="date" aria-label="날짜">
+          <div class="seg" role="group" aria-label="일정 구분">
+            <button class="segbtn" type="button" data-kind="수업" aria-pressed="true">수업</button>
+            <button class="segbtn" type="button" data-kind="모임" aria-pressed="false">모임</button>
+          </div>
+          <input class="field" id="schedTitle" type="text" maxlength="80" placeholder="수업 내용 (예: 3주차 특강, 송년회)" autocomplete="off" aria-label="수업 내용">
+          <input class="field" id="schedProfessor" type="text" maxlength="40" placeholder="담당 교수님 성함 (선택)" autocomplete="off" aria-label="담당 교수님">
+          <p class="formerr" id="schedErr" role="alert" hidden></p>
+          <button class="primary" type="submit">일정 추가</button>
+        </form>
+
+        <ul class="scheds" id="schedList"></ul>
+        <p class="empty" id="schedEmpty">아직 잡힌 수업이나 모임이 없어요.</p>
+      </section>
+
+    </div>
+
+    <div class="distbox admin-only" id="distBox" hidden>
+      <h3>원우 배포용 파일</h3>
+      <p>지금까지 적은 공지 · 수업 일정 · 사진 · 전화번호가 모두 담긴 단독 HTML 파일을 만듭니다. 이 파일은 원우분들께 보내면 폰에서 바로 열 수 있고, 수정·삭제는 잠겨 있습니다.</p>
+      <button type="button" class="primary" id="exportDist">원우 배포용 HTML 내려받기</button>
+    </div>
+
+    <div class="installnote" id="installNote">
+      <h3>폰 홈 화면에 꽂아 두기</h3>
+      <p>Android Chrome: 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>iPhone Safari: 아래 공유 버튼 → <b>홈 화면에 추가</b></p>
+      <p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 체크한 내용이 사라질 수 있어요.</p>
+    </div>
+  </section>
+
+  <footer class="pagefoot" id="pageFoot">
+    <span class="foot-rule" aria-hidden="true"></span>
+    <p class="foot-line"><span>제작 · 단비마음</span></p>
+  </footer>
+
+</main>
+
+</div>
+
+<!-- 사진 첨부용 파일 입력 -->
+<input class="vh" type="file" accept="image/*" id="photoInput" aria-hidden="true" tabindex="-1">
+
+<!-- 사진 바꾸기·삭제 시트 -->
+<div class="sheet-backdrop" id="photoSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <p class="sheet-title" id="sheetTitle">사진</p>
+    <button class="sheetbtn primary" type="button" id="sheetPick">사진 바꾸기</button>
+    <button class="sheetbtn danger" type="button" id="sheetDelete">사진 삭제</button>
+    <button class="sheetbtn" type="button" id="sheetCancel">닫기</button>
+  </div>
+</div>
+
+<!-- 원우 정보 입력·수정 시트 (관리자 모드) -->
+<div class="sheet-backdrop" id="infoSheet" hidden>
+  <form class="sheet" id="infoForm" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle" novalidate>
+    <p class="sheet-title" id="infoSheetTitle">원우 정보</p>
+    <p class="sheet-sub">비워 둔 칸은 목록에 표시되지 않아요</p>
+    <label class="flabel" for="phoneInput">전화번호</label>
+    <input class="field" id="phoneInput" type="tel" inputmode="tel" maxlength="13" autocomplete="off" placeholder="010-0000-0000" aria-label="전화번호">
+    <label class="flabel" for="companyInput">회사명</label>
+    <input class="field" id="companyInput" type="text" maxlength="60" autocomplete="off" placeholder="회사명 (선택)" aria-label="회사명">
+    <label class="flabel" for="titleInput">직함</label>
+    <input class="field" id="titleInput" type="text" maxlength="40" autocomplete="off" placeholder="직함 (선택)" aria-label="직함">
+    <label class="flabel" for="addressInput">집주소</label>
+    <input class="field" id="addressInput" type="text" maxlength="200" autocomplete="off" placeholder="집주소 (선택)" aria-label="집주소">
+    <p class="formerr" id="infoErr" role="alert" hidden></p>
+    <button class="sheetbtn primary" type="submit">저장</button>
+    <button class="sheetbtn" type="button" id="infoReset" hidden>입력한 내용 지우기</button>
+    <button class="sheetbtn" type="button" id="infoCancel">닫기</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="kgu-config" type="application/json">{"mode":"dist","seed":{"version":1797619473631,"exportedAt":"2026-12-18T18:44:33Z","notices":[],"schedules":[],"photos":{},"photoRemoved":{},"phones":{},"infos":{}}}</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 설정 (미니앱 / 원우 배포용 파일) ---------- */
+  var config = { mode: 'miniapp', seed: null };
+  try {
+    var cfgEl = document.getElementById('kgu-config');
+    if (cfgEl) {
+      var parsed = JSON.parse(cfgEl.textContent || '{}');
+      if (parsed && typeof parsed === 'object') config = parsed;
+    }
+  } catch (e) {}
+  var READONLY_DIST = config.mode === 'dist';
+  var SEED = (config && config.seed && typeof config.seed === 'object') ? config.seed : null;
+  var admin = false;
+
+  /* 처음부터 들어 있는 기본값 (이단비 원우의 소개와 프로필 사진) */
+  var DEFAULT_PHOTOS = {"17":"data:image/jpeg;base64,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","26":"data:image/jpeg;base64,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","24":"data:image/jpeg;base64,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"};
+  var DEFAULT_INFOS = {"17":{"company":"단비마음","title":"방송인 & 단비마음 대표","address":""}};
+  function hasDefaultInfo(n) { return Object.prototype.hasOwnProperty.call(DEFAULT_INFOS, String(n)); }
+  function hasDefaultPhoto(n) { return Object.prototype.hasOwnProperty.call(DEFAULT_PHOTOS, String(n)); }
+
+  /* ---------- 저장소 ---------- */
+  var store = null;
+  var sessionStore = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+  try { sessionStore = window.sessionStorage; } catch (e) { sessionStore = null; }
+
+  var memStore = {};
+  function read(s, k) {
+    try { if (s) { var v = s.getItem(k); if (v !== null) return v; } } catch (e) {}
+    if (Object.prototype.hasOwnProperty.call(memStore, k)) return memStore[k];
+    return null;
+  }
+  function write(s, k, v) {
+    memStore[k] = v;
+    try { if (s) s.setItem(k, v); } catch (e) {}
+  }
+  function remove(s, k) {
+    delete memStore[k];
+    try { if (s) s.removeItem(k); } catch (e) {}
+  }
+  function readJSON(k, fallback) {
+    var v = read(store, k);
+    if (v == null) return fallback;
+    try {
+      var j = JSON.parse(v);
+      return j == null ? fallback : j;
+    } catch (e) { return fallback; }
+  }
+  function storageUsable() {
+    try {
+      if (!store) return false;
+      var t = 'kgu.probe';
+      store.setItem(t, '1');
+      var ok = store.getItem(t) === '1';
+      store.removeItem(t);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 공통 ---------- */
+  function digits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function formatPhone(d) {
+    d = digits(d);
+    if (!d) return '';
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) {
+      if (d.indexOf('02') === 0) return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+      return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    if (d.length === 9 && d.indexOf('02') === 0) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    return d;
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  /* ---------- 표지 ↔ 본문 ---------- */
+  var coverEl = document.getElementById('cover');
+  var appEl = document.getElementById('app');
+  var viewTimer = null;
+  var view = 'cover';
+
+  function showApp() {
+    if (view === 'app') return;
+    view = 'app';
+    clearTimeout(viewTimer);
+    coverEl.classList.add('is-leaving');
+    appEl.hidden = false;
+    appEl.classList.remove('is-open');
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { appEl.classList.add('is-open'); });
+    });
+    viewTimer = setTimeout(function () { coverEl.hidden = true; }, 280);
+  }
+
+  function showCover() {
+    if (view === 'cover') return;
+    view = 'cover';
+    clearTimeout(viewTimer);
+    appEl.classList.remove('is-open');
+    coverEl.hidden = false;
+    coverEl.classList.add('is-leaving');
+    void coverEl.offsetWidth;
+    requestAnimationFrame(function () { coverEl.classList.remove('is-leaving'); });
+    viewTimer = setTimeout(function () { appEl.hidden = true; }, 280);
+    window.scrollTo(0, 0);
+  }
+
+  coverEl.addEventListener('click', showApp);
+  coverEl.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+      ev.preventDefault();
+      showApp();
+    }
+  });
+  document.getElementById('backCover').addEventListener('click', showCover);
+
+  /* ---------- 연락처 ---------- */
+  var contactsRoot = document.querySelector('[data-panel="contacts"]');
+  var contactsExec = document.getElementById('contactsExec');
+  var contactsMember = document.getElementById('contactsMember');
+  var contactItems = Array.prototype.slice.call(document.querySelectorAll('li.contact'));
+  var groups = [
+    { el: document.getElementById('groupExec'), list: contactsExec },
+    { el: document.getElementById('groupMember'), list: contactsMember }
+  ];
+  var qEl = document.getElementById('q');
+  var qClear = document.getElementById('qclear');
+  var countEl = document.getElementById('contactCount');
+  var noContactEl = document.getElementById('noContact');
+  var totalContacts = contactItems.length;
+
+  function renderContacts() {
+    var raw = qEl.value || '';
+    var q = raw.trim().toLowerCase();
+    var qn = q.replace(/\s+/g, '');
+    var qd = digits(q);
+    var shown = 0;
+
+    contactItems.forEach(function (li) {
+      var name = (li.getAttribute('data-name') || '').toLowerCase();
+      var role = (li.getAttribute('data-role') || '').toLowerCase();
+      var phone = li.getAttribute('data-phone') || '';
+      var extra = li.getAttribute('data-extra') || '';
+      var hit = !q || name.indexOf(qn) >= 0 || role.indexOf(qn) >= 0 || extra.indexOf(qn) >= 0 || (qd.length > 0 && phone.indexOf(qd) >= 0);
+      li.hidden = !hit;
+      if (hit) shown++;
+    });
+
+    groups.forEach(function (g) {
+      var any = false;
+      var items = g.list.querySelectorAll('li.contact');
+      for (var i = 0; i < items.length; i++) { if (!items[i].hidden) { any = true; break; } }
+      g.el.hidden = !any;
+    });
+
+    noContactEl.hidden = shown !== 0;
+    if (shown === 0) {
+      countEl.textContent = '검색 결과 0명';
+    } else if (q) {
+      countEl.textContent = '검색 결과 ' + shown + '명 / 전체 ' + totalContacts + '명';
+    } else {
+      countEl.textContent = '임원진 8명 · 원우 22명 · 총 ' + totalContacts + '명';
+    }
+    qClear.hidden = raw.length === 0;
+  }
+
+  qEl.addEventListener('input', renderContacts);
+  qClear.addEventListener('click', function () {
+    qEl.value = '';
+    renderContacts();
+    qEl.focus();
+  });
+
+  /* ---------- 전화번호 · 원우 상세 정보 (관리자만 수정) ---------- */
+  function applyPhone(li) {
+    var n = li.getAttribute('data-n');
+    var name = li.getAttribute('data-name') || '';
+    var defPhone = digits(li.getAttribute('data-default-phone'));
+    var defDisplay = li.getAttribute('data-default-display') || '';
+    var note = li.getAttribute('data-note') || '';
+    var stored = read(store, 'kgu.phone.' + n);
+    var override = stored != null ? digits(stored) : '';
+    if (override && override.length < 9) override = '';
+    var phone = override || defPhone;
+    var display = override ? formatPhone(override) : defDisplay;
+    var missing = !phone;
+    var confirmNeeded = !override && note === 'confirm';
+
+    li.setAttribute('data-phone', phone);
+
+    var ptext = li.querySelector('.phone-text');
+    var pbtn = li.querySelector('.phonebtn');
+    if (ptext) ptext.textContent = missing ? '번호 입력 필요' : display;
+    if (pbtn) {
+      pbtn.classList.toggle('is-missing', missing);
+      pbtn.classList.toggle('is-warn', confirmNeeded && !missing);
+      pbtn.setAttribute('aria-label', name + (missing ? ' 정보 입력' : ' 정보 수정'));
+      pbtn.disabled = !admin;
+    }
+    var warnTag = li.querySelector('[data-warn]');
+    if (warnTag) warnTag.hidden = !confirmNeeded;
+
+    var acts = li.querySelector('.acts');
+    if (acts) acts.hidden = missing;
+    var tel = li.querySelector('.telbtn');
+    var sms = li.querySelector('.smsbtn');
+    if (tel) tel.setAttribute('href', 'tel:' + phone);
+    if (sms) {
+      sms.setAttribute('href', 'sms:' + phone);
+      sms.setAttribute('data-phone', display);
+    }
+  }
+
+  function applyAllPhones() {
+    contactItems.forEach(applyPhone);
+  }
+
+  /* 회사명 · 직함 · 집주소 (비어 있으면 목록에 표시하지 않는다) */
+  function readInfo(n) {
+    var raw = read(store, 'kgu.info.' + n);
+    if (raw == null) {
+      if (hasDefaultInfo(n)) {
+        var d = DEFAULT_INFOS[String(n)];
+        return {
+          company: typeof d.company === 'string' ? d.company : '',
+          title: typeof d.title === 'string' ? d.title : '',
+          address: typeof d.address === 'string' ? d.address : ''
+        };
+      }
+      return { company: '', title: '', address: '' };
+    }
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return { company: '', title: '', address: '' };
+      return {
+        company: typeof o.company === 'string' ? o.company : '',
+        title: typeof o.title === 'string' ? o.title : '',
+        address: typeof o.address === 'string' ? o.address : ''
+      };
+    } catch (e) {
+      return { company: '', title: '', address: '' };
+    }
+  }
+  function hasInfo(info) {
+    return !!(info.company.trim() || info.title.trim() || info.address.trim());
+  }
+
+  function applyInfo(li) {
+    var n = li.getAttribute('data-n');
+    var info = readInfo(n);
+    var company = info.company.trim();
+    var title = info.title.trim();
+    var address = info.address.trim();
+    var box = li.querySelector('.xlines');
+    if (!box) return;
+    box.textContent = '';
+    li.setAttribute('data-extra', [company, title, address].join(' ').trim().toLowerCase());
+    if (!company && !title && !address) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    if (title || company) {
+      var row = document.createElement('div');
+      row.className = 'xrow';
+      // 직함 안에 회사명이 이미 들어 있으면(예: '방송인 & 단비마음 대표') 회사명을 한 번 더 쓰지 않는다
+      var showCompany = company && (!title || title.indexOf(company) === -1);
+      if (title) {
+        var t = document.createElement('span');
+        t.className = 'xtitle';
+        t.textContent = title;
+        row.appendChild(t);
+      }
+      if (title && showCompany) {
+        var sep = document.createElement('span');
+        sep.className = 'xsep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        row.appendChild(sep);
+      }
+      if (showCompany) {
+        var c = document.createElement('span');
+        c.className = 'xcompany';
+        c.textContent = company;
+        row.appendChild(c);
+      }
+      box.appendChild(row);
+    }
+    if (address) {
+      var arow = document.createElement('div');
+      arow.className = 'xaddr';
+      var lab = document.createElement('span');
+      lab.className = 'xlabel';
+      lab.textContent = '주소';
+      var av = document.createElement('span');
+      av.className = 'xval';
+      av.textContent = address;
+      arow.appendChild(lab);
+      arow.appendChild(av);
+      box.appendChild(arow);
+    }
+  }
+
+  function applyAllInfos() {
+    contactItems.forEach(applyInfo);
+  }
+
+  var infoSheet = document.getElementById('infoSheet');
+  var infoForm = document.getElementById('infoForm');
+  var infoSheetTitle = document.getElementById('infoSheetTitle');
+  var phoneInput = document.getElementById('phoneInput');
+  var companyInput = document.getElementById('companyInput');
+  var titleInput = document.getElementById('titleInput');
+  var addressInput = document.getElementById('addressInput');
+  var infoErr = document.getElementById('infoErr');
+  var infoReset = document.getElementById('infoReset');
+  var infoCancel = document.getElementById('infoCancel');
+  var infoTarget = null;
+  var infoSheetTimer = null;
+
+  function openInfoSheet(li) {
+    if (READONLY_DIST || !admin) return;
+    infoTarget = li;
+    var n = li.getAttribute('data-n');
+    var name = li.getAttribute('data-name') || '';
+    infoSheetTitle.textContent = name + '님 정보';
+    var stored = read(store, 'kgu.phone.' + n);
+    var defDisplay = li.getAttribute('data-default-display') || '';
+    phoneInput.value = stored != null ? formatPhone(stored) : defDisplay;
+    var info = readInfo(n);
+    companyInput.value = info.company;
+    titleInput.value = info.title;
+    addressInput.value = info.address;
+    infoErr.hidden = true;
+    infoReset.hidden = !(stored != null || hasInfo(info));
+    infoReset.textContent = hasDefaultInfo(n) ? '기본값으로 되돌리기' : '입력한 내용 지우기';
+    clearTimeout(infoSheetTimer);
+    infoSheet.hidden = false;
+    requestAnimationFrame(function () { infoSheet.classList.add('is-open'); });
+    setTimeout(function () { try { phoneInput.focus(); } catch (e) {} }, 220);
+  }
+
+  function closeInfoSheet() {
+    if (infoSheet.hidden) return;
+    infoSheet.classList.remove('is-open');
+    clearTimeout(infoSheetTimer);
+    infoSheetTimer = setTimeout(function () {
+      infoSheet.hidden = true;
+      infoTarget = null;
+    }, 180);
+  }
+
+  infoForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!infoTarget) return;
+    var d = digits(phoneInput.value);
+    if (d.length > 0 && (d.length < 9 || d.length > 11)) {
+      infoErr.textContent = '전화번호를 확인해 주세요. 숫자 9~11자리로 적어 주세요.';
+      infoErr.hidden = false;
+      phoneInput.focus();
+      return;
+    }
+    infoErr.hidden = true;
+    var li = infoTarget;
+    var n = li.getAttribute('data-n');
+    if (d.length) write(store, 'kgu.phone.' + n, d);
+    else remove(store, 'kgu.phone.' + n);
+
+    var info = {
+      company: companyInput.value.trim(),
+      title: titleInput.value.trim(),
+      address: addressInput.value.trim()
+    };
+    if (hasInfo(info) || hasDefaultInfo(n)) write(store, 'kgu.info.' + n, JSON.stringify(info));
+    else remove(store, 'kgu.info.' + n);
+
+    closeInfoSheet();
+    applyPhone(li);
+    applyInfo(li);
+    renderContacts();
+    toast('정보를 저장했어요.');
+  });
+
+  infoReset.addEventListener('click', function () {
+    if (!infoTarget) return;
+    var li = infoTarget;
+    var n = li.getAttribute('data-n');
+    remove(store, 'kgu.phone.' + n);
+    remove(store, 'kgu.info.' + n);
+    closeInfoSheet();
+    applyPhone(li);
+    applyInfo(li);
+    renderContacts();
+    toast('입력한 내용을 지웠어요.');
+  });
+
+  infoCancel.addEventListener('click', closeInfoSheet);
+  infoSheet.addEventListener('click', function (ev) {
+    if (ev.target === infoSheet) closeInfoSheet();
+  });
+
+  /* ---------- 프로필 사진 (원우별 kgu.photo.N) ---------- */
+  var photoSheet = document.getElementById('photoSheet');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetPick = document.getElementById('sheetPick');
+  var sheetDelete = document.getElementById('sheetDelete');
+  var sheetCancel = document.getElementById('sheetCancel');
+  var photoInput = document.getElementById('photoInput');
+  var toastEl = document.getElementById('toast');
+  var sheetContact = null;
+  var pendingId = null;
+  var sheetTimer = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+  }
+
+  function photoKey(n) { return 'kgu.photo.' + n; }
+  function getPhoto(n) {
+    var v = read(store, photoKey(n));
+    if (v === 'none') return null;
+    if (v && v.indexOf('data:image') === 0) return v;
+    if (hasDefaultPhoto(n)) return DEFAULT_PHOTOS[String(n)];
+    return null;
+  }
+  function savePhoto(n, data) {
+    try {
+      if (!store) return false;
+      store.setItem(photoKey(n), data);
+      memStore[photoKey(n)] = data;
+      return true;
+    } catch (e) { return false; }
+  }
+  function removePhoto(n) {
+    if (hasDefaultPhoto(n)) write(store, photoKey(n), 'none');
+    else remove(store, photoKey(n));
+  }
+
+  function applyPhotoToAvatar(btn) {
+    var n = Number(btn.getAttribute('data-n'));
+    var name = btn.getAttribute('data-name') || '';
+    var photo = getPhoto(n);
+    var face = btn.querySelector('.avatar-face');
+    if (!face) return;
+    if (photo) {
+      btn.classList.add('has-photo');
+      btn.setAttribute('aria-label', name + ' 사진 바꾸기 또는 삭제');
+      var existing = face.querySelector('img.avatar-photo');
+      if (existing) {
+        existing.src = photo;
+      } else {
+        face.textContent = '';
+        var im = document.createElement('img');
+        im.className = 'avatar-photo';
+        im.src = photo;
+        im.alt = '';
+        face.appendChild(im);
+      }
+    } else {
+      btn.classList.remove('has-photo');
+      btn.setAttribute('aria-label', name + ' 사진 추가');
+      face.textContent = name.charAt(0);
+    }
+  }
+
+  function refreshAvatars() {
+    var btns = contactsRoot.querySelectorAll('button.avatar[data-n]');
+    Array.prototype.forEach.call(btns, applyPhotoToAvatar);
+  }
+
+  function closestClass(node, cls) {
+    while (node && node !== contactsRoot) {
+      if (node.classList && node.classList.contains(cls)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function copyText(text, name) {
+    var done = (name ? name + ' 번호를' : '번호를') + ' 복사했어요. 문자 앱에 붙여넣어 보내세요.';
+    var fail = '번호를 길게 눌러 복사한 뒤 문자 앱에 붙여넣어 보내세요.';
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    toast(ok ? done : fail);
+  }
+
+  contactsRoot.addEventListener('click', function (ev) {
+    var pbtn = closestClass(ev.target, 'phonebtn');
+    if (pbtn) {
+      var pli = pbtn;
+      while (pli && pli !== contactsRoot && !(pli.classList && pli.classList.contains('contact'))) pli = pli.parentNode;
+      if (pli && pli.classList && pli.classList.contains('contact') && admin) openInfoSheet(pli);
+      return;
+    }
+    var btn = closestClass(ev.target, 'avatar');
+    if (btn) {
+      if (btn.disabled) return;
+      onAvatarClick({
+        n: Number(btn.getAttribute('data-n')),
+        name: btn.getAttribute('data-name') || ''
+      });
+      return;
+    }
+    var sms = closestClass(ev.target, 'smsbtn');
+    if (sms) {
+      var phone = sms.getAttribute('data-phone') || (sms.getAttribute('href') || '').slice(4);
+      var li = sms;
+      while (li && li !== contactsRoot && !(li.classList && li.classList.contains('contact'))) li = li.parentNode;
+      var nm = li && li.getAttribute ? (li.getAttribute('data-name') || '') : '';
+      copyText(phone, nm);
+    }
+  });
+
+  function openPicker(n) {
+    pendingId = n;
+    try { photoInput.value = ''; } catch (e) {}
+    photoInput.click();
+  }
+
+  function onAvatarClick(c) {
+    if (!getPhoto(c.n)) {
+      openPicker(c.n);
+      return;
+    }
+    openSheet(c);
+  }
+
+  function openSheet(c) {
+    sheetContact = c;
+    sheetTitle.textContent = c.name + '님 사진';
+    clearTimeout(sheetTimer);
+    photoSheet.hidden = false;
+    requestAnimationFrame(function () { photoSheet.classList.add('is-open'); });
+    try { sheetPick.focus(); } catch (e) {}
+  }
+
+  function closeSheet() {
+    if (photoSheet.hidden) return;
+    photoSheet.classList.remove('is-open');
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(function () {
+      photoSheet.hidden = true;
+      sheetContact = null;
+    }, 180);
+  }
+
+  sheetPick.addEventListener('click', function () {
+    if (!sheetContact) return;
+    var n = sheetContact.n;
+    closeSheet();
+    openPicker(n);
+  });
+  sheetDelete.addEventListener('click', function () {
+    if (!sheetContact) return;
+    var n = sheetContact.n;
+    removePhoto(n);
+    closeSheet();
+    refreshAvatars();
+    toast('사진을 삭제했어요.');
+  });
+  sheetCancel.addEventListener('click', closeSheet);
+  photoSheet.addEventListener('click', function (ev) {
+    if (ev.target === photoSheet) closeSheet();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (!photoSheet.hidden) closeSheet();
+    if (!infoSheet.hidden) closeInfoSheet();
+  });
+
+  function handlePhotoFile(n, file) {
+    if (!file || (file.type && file.type.indexOf('image/') !== 0)) {
+      toast('이미지 파일만 고를 수 있어요.');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var size = 160;
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var sw = img.naturalWidth || img.width;
+          var sh = img.naturalHeight || img.height;
+          var side = Math.min(sw, sh);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, (sw - side) / 2, (sh - side) / 2, side, side, 0, 0, size, size);
+          var data = canvas.toDataURL('image/jpeg', 0.75);
+          if (savePhoto(n, data)) {
+            refreshAvatars();
+            toast('사진을 저장했어요.');
+          } else {
+            toast('사진을 저장하지 못했어요. 저장 공간을 확인해 주세요.');
+          }
+        } catch (e) {
+          toast('사진을 처리하지 못했어요.');
+        }
+      };
+      img.onerror = function () { toast('사진을 읽지 못했어요. 다른 사진을 골라 주세요.'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요.'); };
+    reader.readAsDataURL(file);
+  }
+
+  photoInput.addEventListener('change', function () {
+    var file = photoInput.files && photoInput.files[0];
+    if (!file || pendingId == null) return;
+    var n = pendingId;
+    pendingId = null;
+    if (admin) handlePhotoFile(n, file);
+  });
+
+  /* ---------- 탭 전환 ---------- */
+  var tabKey = 'kgu.tab';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('button.tab[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('section.panel[data-panel]'));
+
+  function showTab(name) {
+    var valid = panels.some(function (p) { return p.getAttribute('data-panel') === name; });
+    if (!valid) name = 'contacts';
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute('data-panel') !== name;
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var name = t.getAttribute('data-tab');
+      write(sessionStore, tabKey, name);
+      showTab(name);
+      if (t.scrollIntoView) {
+        try { t.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+    });
+  });
+
+  /* ---------- 공지 · 일정 저장 키 ---------- */
+  var NOTICE_INDEX = 'kgu.notices';
+  var NOTICE_PREFIX = 'kgu.notice.';
+  var SCHED_INDEX = 'kgu.schedules';
+  var SCHED_PREFIX = 'kgu.schedule.';
+  var ATTEND_PREFIX = 'kgu.attend.';
+
+  /* ---------- 중요 공지 ---------- */
+  var notices = [];
+  var noticeForm = document.getElementById('noticeForm');
+  var noticeTitle = document.getElementById('noticeTitle');
+  var noticeBody = document.getElementById('noticeBody');
+  var noticePin = document.getElementById('noticePin');
+  var noticeErr = document.getElementById('noticeErr');
+
+  function loadNotices() {
+    var ids = readJSON(NOTICE_INDEX, []);
+    var out = [];
+    if (Array.isArray(ids)) {
+      ids.forEach(function (id) {
+        if (typeof id !== 'string') return;
+        var n = readJSON(NOTICE_PREFIX + id, null);
+        if (n && typeof n === 'object' && n.id && typeof n.title === 'string') out.push(n);
+      });
+    }
+    out.sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return (b.created || 0) - (a.created || 0);
+    });
+    notices = out;
+  }
+
+  function buildIconBtn(useId, label, cls) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'iconbtn ' + cls;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#' + useId + '"></use></svg>';
+    return b;
+  }
+
+  function renderNotices() {
+    var list = document.getElementById('noticeList');
+    var empty = document.getElementById('noticeEmpty');
+    list.textContent = '';
+    if (!notices.length) {
+      empty.textContent = admin
+        ? '아직 올라온 공지가 없어요. 위에 제목과 내용을 적고 ‘공지 추가’를 누르면 여기에 차곡차곡 쌓여요.'
+        : '아직 올라온 공지가 없어요.';
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+
+    notices.forEach(function (n) {
+      var li = document.createElement('li');
+      li.className = 'nitem';
+
+      var row = document.createElement('div');
+      row.className = 'nrow';
+
+      var text = document.createElement('div');
+      text.className = 'ntext';
+
+      var titleline = document.createElement('div');
+      titleline.className = 'ntitleline';
+      if (n.pinned) {
+        var tag = document.createElement('span');
+        tag.className = 'tag warn';
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        tag.appendChild(dot);
+        tag.appendChild(document.createTextNode('중요'));
+        titleline.appendChild(tag);
+      }
+      var title = document.createElement('span');
+      title.className = 'ntitle';
+      title.textContent = n.title;
+      titleline.appendChild(title);
+      text.appendChild(titleline);
+
+      if (n.body) {
+        var body = document.createElement('p');
+        body.className = 'nbody';
+        body.textContent = n.body;
+        text.appendChild(body);
+      }
+
+      row.appendChild(text);
+
+      if (admin) {
+        var acts = document.createElement('div');
+        acts.className = 'nacts';
+
+        var pin = buildIconBtn('glyph-flag', n.pinned ? '중요 고정 해제' : '중요 공지로 고정', 'pinbtn');
+        pin.setAttribute('aria-pressed', n.pinned ? 'true' : 'false');
+        pin.addEventListener('click', function () { togglePin(n.id); });
+        acts.appendChild(pin);
+
+        var del = buildIconBtn('glyph-trash', '공지 삭제', 'delbtn');
+        del.addEventListener('click', function () { deleteNotice(n.id); });
+        acts.appendChild(del);
+
+        row.appendChild(acts);
+      }
+
+      li.appendChild(row);
+      list.appendChild(li);
+    });
+  }
+
+  function togglePin(id) {
+    if (!admin) return;
+    var n = notices.filter(function (x) { return x.id === id; })[0];
+    if (!n) return;
+    n.pinned = !n.pinned;
+    write(store, NOTICE_PREFIX + id, JSON.stringify(n));
+    loadNotices();
+    renderNotices();
+  }
+
+  function deleteNotice(id) {
+    if (!admin) return;
+    var ids = readJSON(NOTICE_INDEX, []);
+    if (!Array.isArray(ids)) ids = [];
+    ids = ids.filter(function (x) { return x !== id; });
+    write(store, NOTICE_INDEX, JSON.stringify(ids));
+    remove(store, NOTICE_PREFIX + id);
+    loadNotices();
+    renderNotices();
+  }
+
+  if (noticeTitle) {
+    noticeTitle.addEventListener('input', function () {
+      if (!noticeErr.hidden && noticeTitle.value.trim()) noticeErr.hidden = true;
+    });
+  }
+
+  if (noticeForm) {
+    noticeForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!admin) return;
+      var title = noticeTitle.value.trim();
+      if (!title) {
+        noticeErr.textContent = '공지 제목을 입력해 주세요.';
+        noticeErr.hidden = false;
+        noticeTitle.focus();
+        return;
+      }
+      noticeErr.hidden = true;
+      var body = noticeBody.value.trim();
+      var id = newId('n');
+      var item = { id: id, title: title, body: body, pinned: !!noticePin.checked, created: Date.now() };
+      write(store, NOTICE_PREFIX + id, JSON.stringify(item));
+      var ids = readJSON(NOTICE_INDEX, []);
+      if (!Array.isArray(ids)) ids = [];
+      ids.push(id);
+      write(store, NOTICE_INDEX, JSON.stringify(ids));
+      noticeForm.reset();
+      noticePin.checked = false;
+      loadNotices();
+      renderNotices();
+      toast('공지를 추가했어요.');
+    });
+  }
+
+  /* ---------- 수업일 · 모임 ---------- */
+  var schedules = [];
+  var kind = '수업';
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.segbtn[data-kind]'));
+  var schedForm = document.getElementById('schedForm');
+  var schedDate = document.getElementById('schedDate');
+  var schedTitle = document.getElementById('schedTitle');
+  var schedProfessor = document.getElementById('schedProfessor');
+  var schedErr = document.getElementById('schedErr');
+
+  function profLabel(p) {
+    var t = String(p == null ? '' : p).trim();
+    if (!t) return '';
+    if (/교수님$/.test(t)) return t;
+    if (/교수$/.test(t)) return t + '님';
+    return t + ' 교수님';
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return iso || '날짜 미정';
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var week = ['일', '월', '화', '수', '목', '금', '토'];
+    var dt = new Date(y, mo - 1, d);
+    var now = new Date();
+    var head = y !== now.getFullYear() ? y + '년 ' : '';
+    return head + mo + '월 ' + d + '일 (' + week[dt.getDay()] + ')';
+  }
+
+  function loadSchedules() {
+    var ids = readJSON(SCHED_INDEX, []);
+    var out = [];
+    if (Array.isArray(ids)) {
+      ids.forEach(function (id) {
+        if (typeof id !== 'string') return;
+        var s = readJSON(SCHED_PREFIX + id, null);
+        if (s && typeof s === 'object' && s.id && typeof s.title === 'string') out.push(s);
+      });
+    }
+    out.sort(function (a, b) {
+      var da = String(a.date || ''), db = String(b.date || '');
+      if (!!da !== !!db) return da ? -1 : 1;
+      if (da !== db) return da < db ? -1 : 1;
+      return (a.created || 0) - (b.created || 0);
+    });
+    schedules = out;
+  }
+
+  function renderSchedules() {
+    var list = document.getElementById('schedList');
+    var empty = document.getElementById('schedEmpty');
+    list.textContent = '';
+    if (!schedules.length) {
+      empty.textContent = admin
+        ? '아직 잡힌 수업이나 모임이 없어요. 위에서 날짜와 이름을 골라 추가해 보세요.'
+        : '아직 잡힌 수업이나 모임이 없어요.';
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+
+    schedules.forEach(function (s) {
+      var checked = read(store, ATTEND_PREFIX + s.id) === '1';
+      var li = document.createElement('li');
+      li.className = 'sitem';
+
+      var label = document.createElement('label');
+      label.className = 'srow';
+
+      var box = document.createElement('span');
+      box.className = 'box';
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.className = 'check attend';
+      input.checked = checked;
+      input.setAttribute('aria-label', s.title + ' 참석');
+      var tick = document.createElement('span');
+      tick.className = 'tick';
+      tick.setAttribute('aria-hidden', 'true');
+      box.appendChild(input);
+      box.appendChild(tick);
+      label.appendChild(box);
+
+      var body = document.createElement('span');
+      body.className = 'sbody';
+
+      var line = document.createElement('span');
+      line.className = 'sline';
+      var isMeet = s.kind === '모임';
+      var dateEl = document.createElement('span');
+      dateEl.className = 'sdate';
+      dateEl.textContent = fmtDate(s.date);
+      var sep1 = document.createElement('span');
+      sep1.className = 'ssep';
+      sep1.setAttribute('aria-hidden', 'true');
+      sep1.textContent = '·';
+      var kindEl = document.createElement('span');
+      kindEl.className = 'kind ' + (isMeet ? 'meet' : 'class');
+      var kdot = document.createElement('span');
+      kdot.className = 'kdot';
+      kindEl.appendChild(kdot);
+      kindEl.appendChild(document.createTextNode(isMeet ? '모임' : '수업'));
+      line.appendChild(dateEl);
+      line.appendChild(sep1);
+      line.appendChild(kindEl);
+      body.appendChild(line);
+
+      var tline = document.createElement('span');
+      tline.className = 'stitleline';
+      var stitle = document.createElement('span');
+      stitle.className = 'stitle';
+      stitle.textContent = s.title;
+      tline.appendChild(stitle);
+      var prof = profLabel(s.professor);
+      if (prof) {
+        var sep2 = document.createElement('span');
+        sep2.className = 'ssep';
+        sep2.setAttribute('aria-hidden', 'true');
+        sep2.textContent = '·';
+        var sprof = document.createElement('span');
+        sprof.className = 'sprof';
+        sprof.textContent = '담당: ' + prof;
+        tline.appendChild(sep2);
+        tline.appendChild(sprof);
+      }
+      body.appendChild(tline);
+      label.appendChild(body);
+
+      input.addEventListener('change', function () {
+        write(store, ATTEND_PREFIX + s.id, input.checked ? '1' : '0');
+        renderSchedules();
+      });
+
+      li.appendChild(label);
+
+      if (checked) {
+        var tag = document.createElement('span');
+        tag.className = 'tag ok';
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        tag.appendChild(dot);
+        tag.appendChild(document.createTextNode('참석'));
+        li.appendChild(tag);
+      }
+
+      if (admin) {
+        var del = buildIconBtn('glyph-trash', s.title + ' 일정 삭제', 'delbtn');
+        del.addEventListener('click', function () { deleteSchedule(s.id); });
+        li.appendChild(del);
+      }
+
+      list.appendChild(li);
+    });
+  }
+
+  function deleteSchedule(id) {
+    if (!admin) return;
+    var ids = readJSON(SCHED_INDEX, []);
+    if (!Array.isArray(ids)) ids = [];
+    ids = ids.filter(function (x) { return x !== id; });
+    write(store, SCHED_INDEX, JSON.stringify(ids));
+    remove(store, SCHED_PREFIX + id);
+    remove(store, ATTEND_PREFIX + id);
+    loadSchedules();
+    renderSchedules();
+  }
+
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      kind = b.getAttribute('data-kind') === '모임' ? '모임' : '수업';
+      segBtns.forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+    });
+  });
+
+  if (schedTitle) {
+    schedTitle.addEventListener('input', function () {
+      if (!schedErr.hidden && schedTitle.value.trim()) schedErr.hidden = true;
+    });
+  }
+  if (schedDate) {
+    schedDate.addEventListener('input', function () {
+      if (!schedErr.hidden && schedDate.value) schedErr.hidden = true;
+    });
+  }
+
+  if (schedForm) {
+    schedForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!admin) return;
+      var date = schedDate.value;
+      var title = schedTitle.value.trim();
+      if (!date) {
+        schedErr.textContent = '날짜를 골라 주세요.';
+        schedErr.hidden = false;
+        schedDate.focus();
+        return;
+      }
+      if (!title) {
+        schedErr.textContent = '일정 이름을 입력해 주세요.';
+        schedErr.hidden = false;
+        schedTitle.focus();
+        return;
+      }
+      schedErr.hidden = true;
+      var prof = schedProfessor ? schedProfessor.value.trim() : '';
+      var id = newId('s');
+      var item = { id: id, date: date, title: title, kind: kind, professor: prof, created: Date.now() };
+      write(store, SCHED_PREFIX + id, JSON.stringify(item));
+      var ids = readJSON(SCHED_INDEX, []);
+      if (!Array.isArray(ids)) ids = [];
+      ids.push(id);
+      write(store, SCHED_INDEX, JSON.stringify(ids));
+      schedTitle.value = '';
+      if (schedProfessor) schedProfessor.value = '';
+      loadSchedules();
+      renderSchedules();
+      toast('일정을 추가했어요.');
+    });
+  }
+
+  /* ---------- 관리자 모드 (미니앱에서만) ---------- */
+  var adminBar = document.getElementById('adminBar');
+  var adminExit = document.getElementById('adminExit');
+  var adminEntry = document.getElementById('adminEntry');
+
+  function setAdmin(on, silent) {
+    if (READONLY_DIST) on = false;
+    admin = !!on;
+    write(sessionStore, 'kgu.admin', admin ? '1' : '0');
+    document.body.classList.toggle('is-admin', admin);
+    if (adminBar) adminBar.hidden = !admin;
+
+    var adminEls = document.querySelectorAll('.admin-only');
+    for (var i = 0; i < adminEls.length; i++) adminEls[i].hidden = !admin;
+
+    var avatars = contactsRoot.querySelectorAll('button.avatar');
+    for (var j = 0; j < avatars.length; j++) avatars[j].disabled = !admin;
+
+    applyAllPhones();
+    applyAllInfos();
+    refreshAvatars();
+    loadNotices();
+    renderNotices();
+    loadSchedules();
+    renderSchedules();
+
+    if (!silent) toast(admin ? '관리자 모드가 열렸어요.' : '관리자 모드를 잠갔어요.');
+  }
+
+  if (adminEntry) {
+    adminEntry.addEventListener('click', function () { setAdmin(true); });
+  }
+  if (adminExit) {
+    adminExit.addEventListener('click', function () { setAdmin(false); });
+  }
+
+  /* ---------- 원우 배포용 HTML 내려받기 ---------- */
+  function isIdIn(list, id) {
+    if (!Array.isArray(list)) return false;
+    for (var i = 0; i < list.length; i++) { if (list[i] && list[i].id === id) return true; }
+    return false;
+  }
+
+  function safeJson(obj) {
+    return JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+  }
+
+  function collectSeed() {
+    loadNotices();
+    loadSchedules();
+    var seed = {
+      version: Date.now(),
+      exportedAt: new Date().toISOString(),
+      notices: notices.slice(),
+      schedules: schedules.slice(),
+      photos: {},
+      photoRemoved: {},
+      phones: {},
+      infos: {}
+    };
+    contactItems.forEach(function (li) {
+      var n = li.getAttribute('data-n');
+      var p = read(store, 'kgu.photo.' + n);
+      if (p && p.indexOf('data:image') === 0) seed.photos[n] = p;
+      else if (p === 'none' && hasDefaultPhoto(n)) seed.photoRemoved[n] = true;
+      var ph = read(store, 'kgu.phone.' + n);
+      if (ph && digits(ph).length >= 9) seed.phones[n] = digits(ph);
+      var inf = readInfo(n);
+      if (hasInfo(inf) || hasDefaultInfo(n)) {
+        seed.infos[n] = { company: inf.company.trim(), title: inf.title.trim(), address: inf.address.trim() };
+      }
+    });
+    return seed;
+  }
+
+  function buildDistHtml() {
+    var seed = collectSeed();
+    var clone = document.documentElement.cloneNode(true);
+
+    // 관리자용 요소는 배포본에서 아예 지운다
+    var strip = clone.querySelectorAll('.admin-only, .admin-entry');
+    for (var i = strip.length - 1; i >= 0; i--) {
+      if (strip[i].parentNode) strip[i].parentNode.removeChild(strip[i]);
+    }
+
+    var cfg = clone.querySelector('#kgu-config');
+    if (cfg) cfg.textContent = safeJson({ mode: 'dist', seed: seed });
+
+    var cov = clone.querySelector('#cover');
+    if (cov) { cov.hidden = false; cov.classList.remove('is-leaving'); }
+    var app = clone.querySelector('#app');
+    if (app) { app.hidden = true; app.classList.remove('is-open'); }
+
+    var pn = clone.querySelectorAll('section.panel');
+    for (var p = 0; p < pn.length; p++) pn[p].hidden = pn[p].getAttribute('data-panel') !== 'contacts';
+    var tb = clone.querySelectorAll('button.tab[data-tab]');
+    for (var t = 0; t < tb.length; t++) tb[t].setAttribute('aria-pressed', tb[t].getAttribute('data-tab') === 'contacts' ? 'true' : 'false');
+
+    var nl = clone.querySelector('#noticeList'); if (nl) nl.textContent = '';
+    var sl = clone.querySelector('#schedList'); if (sl) sl.textContent = '';
+    var ne = clone.querySelector('#noticeEmpty'); if (ne) { ne.hidden = false; ne.textContent = '아직 올라온 공지가 없어요.'; }
+    var se = clone.querySelector('#schedEmpty'); if (se) { se.hidden = false; se.textContent = '아직 잡힌 수업이나 모임이 없어요.'; }
+    var qq = clone.querySelector('#q'); if (qq) qq.value = '';
+    var qc = clone.querySelector('#qclear'); if (qc) qc.hidden = true;
+    var nc = clone.querySelector('#noContact'); if (nc) nc.hidden = true;
+    var tc = clone.querySelector('#toast'); if (tc) { tc.classList.remove('on'); tc.textContent = ''; }
+
+    var body = clone.querySelector('body');
+    if (body) body.classList.remove('is-admin');
+
+    var sheets = clone.querySelectorAll('.sheet-backdrop');
+    for (var s = 0; s < sheets.length; s++) { sheets[s].hidden = true; sheets[s].classList.remove('is-open'); }
+
+    var xls = clone.querySelectorAll('.xlines');
+    for (var xi = 0; xi < xls.length; xi++) { xls[xi].textContent = ''; xls[xi].hidden = true; }
+
+    var adminBarClone = clone.querySelector('#adminBar'); if (adminBarClone) adminBarClone.hidden = true;
+
+    // 배포본에 설치 안내 쪽지를 넣는다 (미니앱 화면에는 없던 것)
+    var boardPanel = clone.querySelector('section.panel[data-panel="board"]');
+    if (boardPanel && !clone.querySelector('.installnote')) {
+      var inote = document.createElement('div');
+      inote.className = 'installnote';
+      inote.id = 'installNote';
+      inote.innerHTML = '<h3>폰 홈 화면에 꽂아 두기</h3>' +
+        '<p>Android Chrome: 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>iPhone Safari: 아래 공유 버튼 → <b>홈 화면에 추가</b></p>' +
+        '<p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 체크한 내용이 사라질 수 있어요.</p>';
+      boardPanel.appendChild(inote);
+    }
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  var exportDist = document.getElementById('exportDist');
+  if (exportDist) {
+    exportDist.addEventListener('click', function () {
+      try {
+        var html = buildDistHtml();
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '경기대_AMP_13기_원우수첩.html';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+        toast('원우 배포용 HTML을 만들었어요.');
+      } catch (e) {
+        toast('파일을 만들지 못했어요. 다시 시도해 주세요.');
+      }
+    });
+  }
+
+  /* ---------- 원우 배포용 시드 반영 ---------- */
+  function applySeed() {
+    if (!SEED) return;
+    var ver = String(SEED.version || 0);
+    var prev = read(store, 'kgu.seedVersion');
+    if (prev === ver) return;
+
+    var oldN = readJSON(NOTICE_INDEX, []);
+    if (Array.isArray(oldN)) {
+      oldN.forEach(function (id) {
+        if (typeof id === 'string' && !isIdIn(SEED.notices, id)) remove(store, NOTICE_PREFIX + id);
+      });
+    }
+    var nIds = [];
+    (Array.isArray(SEED.notices) ? SEED.notices : []).forEach(function (n) {
+      if (!n || typeof n.id !== 'string' || typeof n.title !== 'string') return;
+      write(store, NOTICE_PREFIX + n.id, JSON.stringify(n));
+      nIds.push(n.id);
+    });
+    write(store, NOTICE_INDEX, JSON.stringify(nIds));
+
+    var oldS = readJSON(SCHED_INDEX, []);
+    if (Array.isArray(oldS)) {
+      oldS.forEach(function (id) {
+        if (typeof id === 'string' && !isIdIn(SEED.schedules, id)) {
+          remove(store, SCHED_PREFIX + id);
+          remove(store, ATTEND_PREFIX + id);
+        }
+      });
+    }
+    var sIds = [];
+    (Array.isArray(SEED.schedules) ? SEED.schedules : []).forEach(function (s) {
+      if (!s || typeof s.id !== 'string' || typeof s.title !== 'string') return;
+      write(store, SCHED_PREFIX + s.id, JSON.stringify(s));
+      sIds.push(s.id);
+    });
+    write(store, SCHED_INDEX, JSON.stringify(sIds));
+
+    var photos = (SEED.photos && typeof SEED.photos === 'object') ? SEED.photos : {};
+    var photoRemoved = (SEED.photoRemoved && typeof SEED.photoRemoved === 'object') ? SEED.photoRemoved : {};
+    var phones = (SEED.phones && typeof SEED.phones === 'object') ? SEED.phones : {};
+    var infos = (SEED.infos && typeof SEED.infos === 'object') ? SEED.infos : {};
+    contactItems.forEach(function (li) {
+      var n = li.getAttribute('data-n');
+      if (photos[n] && String(photos[n]).indexOf('data:image') === 0) write(store, 'kgu.photo.' + n, photos[n]);
+      else if (photoRemoved[n] && hasDefaultPhoto(n)) write(store, 'kgu.photo.' + n, 'none');
+      else remove(store, 'kgu.photo.' + n);
+      if (phones[n] && digits(phones[n]).length >= 9) write(store, 'kgu.phone.' + n, digits(phones[n]));
+      else remove(store, 'kgu.phone.' + n);
+      var inf = infos[n];
+      if (inf && typeof inf === 'object') {
+        var clean = {
+          company: typeof inf.company === 'string' ? inf.company : '',
+          title: typeof inf.title === 'string' ? inf.title : '',
+          address: typeof inf.address === 'string' ? inf.address : ''
+        };
+        write(store, 'kgu.info.' + n, JSON.stringify(clean));
+      } else {
+        remove(store, 'kgu.info.' + n);
+      }
+    });
+
+    write(store, 'kgu.seedVersion', ver);
+  }
+
+  /* ---------- 시작 ---------- */
+  applySeed();
+
+  if (schedDate && !schedDate.value) schedDate.value = todayISO();
+
+  if (!READONLY_DIST) {
+    var wasAdmin = read(sessionStore, 'kgu.admin') === '1';
+    setAdmin(wasAdmin, true);
+  } else {
+    // 배포본: 관리자 기능 완전 잠금
+    document.body.classList.remove('is-admin');
+    var lockedEls = document.querySelectorAll('.admin-only');
+    for (var ai = 0; ai < lockedEls.length; ai++) lockedEls[ai].hidden = true;
+    applyAllPhones();
+    applyAllInfos();
+    refreshAvatars();
+    var avs = contactsRoot.querySelectorAll('button.avatar');
+    for (var aj = 0; aj < avs.length; aj++) avs[aj].disabled = true;
+    loadNotices();
+    renderNotices();
+    loadSchedules();
+    renderSchedules();
+  }
+
+  renderContacts();
+  var storageOk = storageUsable();
+  var storageWarn = document.getElementById('storageWarn');
+  if (storageWarn && !storageOk) storageWarn.hidden = false;
+  // 저장이 막힌 화면(보기 전용 링크 등)에서는 관리자 진입을 숨긴다
+  if (!storageOk && adminEntry) adminEntry.hidden = true;
+
+  showTab(read(sessionStore, tabKey) || 'contacts');
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
