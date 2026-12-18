@@ -709,9 +709,15 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   min-height: 44px;
   padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 14px;
+  text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -723,16 +729,6 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   border: 1.5px solid var(--gold);
   border-radius: 6px;
   transition: transform 120ms ease-out;
-}
-.check {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  margin: 0;
-  opacity: 0;
-  -webkit-appearance: none;
-  appearance: none;
-  cursor: pointer;
 }
 .tick {
   position: absolute;
@@ -751,9 +747,9 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   opacity: 0;
   transition: transform 140ms ease-out, opacity 120ms ease-out;
 }
-.check:checked ~ .tick { background: var(--navy); }
-.check:checked ~ .tick::after { opacity: 1; transform: translateY(-1.5px) rotate(-45deg) scale(1); }
-.check:focus-visible ~ .tick { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pinopt[aria-pressed="true"] .tick { background: var(--navy); }
+.pinopt[aria-pressed="true"] .tick::after { opacity: 1; transform: translateY(-1.5px) rotate(-45deg) scale(1); }
+.pinopt:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 .primary {
   min-height: 48px;
@@ -774,26 +770,17 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
 
 .formerr { margin: -2px 4px 0; font-size: 13px; line-height: 1.4; color: var(--alert); }
 
-.seg { display: flex; gap: 6px; }
-.segbtn {
-  flex: 1;
-  min-height: 44px;
-  border: 1px solid var(--gold-line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 120ms ease-out, background-color 120ms ease-out;
-}
-.segbtn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
-.segbtn:active { transform: scale(.97); }
-.segbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-
 /* Notice & schedule lists */
 .notices, .scheds { list-style: none; margin: 0; padding: 0; }
+.newswrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--gold-line-soft); }
+.subhead {
+  margin: 0 2px 6px;
+  font-family: Hahmlet, 'Nanum Myeongjo', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
 .nitem { padding: 6px 2px; border-top: 1px solid var(--gold-line-soft); }
 .nitem:first-child { border-top: 0; }
 .nrow { display: flex; align-items: flex-start; gap: 4px; }
@@ -813,14 +800,13 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   gap: 10px;
   min-height: 60px;
   padding: 7px 2px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 .sbody { flex: 1; min-width: 0; display: block; }
 .sline { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 6px; font-size: 12.5px; line-height: 1.35; color: var(--ink-3); }
 .ssep { color: var(--gold); opacity: .65; }
 .kind { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
 .kdot { width: 7px; height: 7px; border-radius: 50%; display: block; flex: none; }
+.mstar { font-size: 1.05em; line-height: 1; color: #D93829; }
 .kind.class .kdot { background: var(--navy); }
 .kind.meet .kdot { background: var(--gold); }
 .stitleline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; margin-top: 1px; }
@@ -1043,7 +1029,7 @@ input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   html[data-wide] h1 { font-size: 23px; }
   html[data-wide] .tab { padding: 0 18px; font-size: 16px; }
   html[data-wide] .contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  html[data-wide] .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  html[data-wide] .board-grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
   html[data-wide] .sheet-backdrop { align-items: center; padding-bottom: 12px; }
   html[data-wide] .cover-logo { margin-top: clamp(40px, 10vh, 100px); }
   html[data-wide] .cover-logo img { width: 190px; }
@@ -2060,67 +2046,74 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   <section class="panel" data-panel="board" aria-label="공지, 수업, 모임" hidden>
     <div class="board-grid">
 
-      <section class="paper" aria-labelledby="h-notice">
+      <section class="paper" id="meetCard" aria-labelledby="h-meet">
         <header class="chead">
-          <span class="sec-seal" aria-hidden="true">공</span>
+          <span class="sec-seal" aria-hidden="true">모</span>
           <div class="ctitle">
-            <h2 id="h-notice">중요 공지</h2>
-            <p>꼭 봐야 할 공지는 깃발로 고정해 둘 수 있어요</p>
+            <h2 id="h-meet">모임 및 소식</h2>
           </div>
         </header>
+
+        <ul class="scheds" id="meetList"></ul>
+        <p class="empty" id="meetEmpty">등록된 모임 일정이 아직 없습니다.</p>
+
+        <div class="newswrap" id="newsWrap">
+          <h3 class="subhead">소식</h3>
+          <ul class="notices" id="noticeList"></ul>
+          <p class="empty" id="noticeEmpty" hidden>아직 올라온 소식이 없어요.</p>
+        </div>
 
         <form class="form admin-only" id="noticeForm" novalidate hidden>
-          <input class="field" id="noticeTitle" type="text" maxlength="80" placeholder="공지 제목 (예: 12월 정기 모임 안내)" autocomplete="off" aria-label="공지 제목">
-          <textarea class="field" id="noticeBody" rows="2" maxlength="500" placeholder="공지 내용을 적어 주세요 (선택)" aria-label="공지 내용"></textarea>
-          <label class="pinopt">
-            <span class="box"><input class="check" id="noticePin" type="checkbox"><span class="tick" aria-hidden="true"></span></span>
-            <span>중요 공지로 고정</span>
-          </label>
+          <input class="field" id="noticeTitle" type="text" maxlength="80" placeholder="소식 제목 (예: 12월 정기 모임 안내)" autocomplete="off" aria-label="소식 제목">
+          <textarea class="field" id="noticeBody" rows="2" maxlength="500" placeholder="소식 내용을 적어 주세요 (선택)" aria-label="소식 내용"></textarea>
+          <button class="pinopt" id="noticePin" type="button" aria-pressed="false">
+            <span class="box" aria-hidden="true"><span class="tick"></span></span>
+            <span>중요 소식으로 고정</span>
+          </button>
           <p class="formerr" id="noticeErr" role="alert" hidden></p>
-          <button class="primary" type="submit">공지 추가</button>
+          <button class="primary" type="submit">소식 추가</button>
         </form>
 
-        <ul class="notices" id="noticeList"></ul>
-        <p class="empty" id="noticeEmpty">아직 올라온 공지가 없어요.</p>
+        <form class="form admin-only" id="meetForm" novalidate hidden>
+          <input class="field" id="meetDate" type="date" aria-label="모임 날짜">
+          <input class="field" id="meetTitle" type="text" maxlength="80" placeholder="모임 내용 (예: 송년회)" autocomplete="off" aria-label="모임 내용">
+          <p class="formerr" id="meetErr" role="alert" hidden></p>
+          <button class="primary" type="submit">모임 추가</button>
+        </form>
       </section>
 
-      <section class="paper" aria-labelledby="h-sched">
+      <section class="paper" id="classCard" aria-labelledby="h-class">
         <header class="chead">
-          <span class="sec-seal" aria-hidden="true">일</span>
+          <span class="sec-seal" aria-hidden="true">수</span>
           <div class="ctitle">
-            <h2 id="h-sched">수업일 · 모임 체크</h2>
-            <p>참석한 일정은 체크해 두면 이 기기에 저장돼요</p>
+            <h2 id="h-class">수업 공지</h2>
           </div>
         </header>
 
+        <ul class="scheds" id="classList"></ul>
+        <p class="empty" id="classEmpty">등록된 수업 일정이 아직 없습니다.</p>
+
         <form class="form admin-only" id="schedForm" novalidate hidden>
-          <input class="field" id="schedDate" type="date" aria-label="날짜">
-          <div class="seg" role="group" aria-label="일정 구분">
-            <button class="segbtn" type="button" data-kind="수업" aria-pressed="true">수업</button>
-            <button class="segbtn" type="button" data-kind="모임" aria-pressed="false">모임</button>
-          </div>
-          <input class="field" id="schedTitle" type="text" maxlength="80" placeholder="수업 내용 (예: 3주차 특강, 송년회)" autocomplete="off" aria-label="수업 내용">
+          <input class="field" id="schedDate" type="date" aria-label="수업 날짜">
+          <input class="field" id="schedTitle" type="text" maxlength="80" placeholder="수업 내용 (예: 3주차 특강)" autocomplete="off" aria-label="수업 내용">
           <input class="field" id="schedProfessor" type="text" maxlength="40" placeholder="담당 교수님 성함 (선택)" autocomplete="off" aria-label="담당 교수님">
           <p class="formerr" id="schedErr" role="alert" hidden></p>
-          <button class="primary" type="submit">일정 추가</button>
+          <button class="primary" type="submit">수업 추가</button>
         </form>
-
-        <ul class="scheds" id="schedList"></ul>
-        <p class="empty" id="schedEmpty">아직 잡힌 수업이나 모임이 없어요.</p>
       </section>
 
     </div>
 
     <div class="distbox admin-only" id="distBox" hidden>
       <h3>원우 배포용 파일</h3>
-      <p>지금까지 적은 공지 · 수업 일정 · 사진 · 전화번호가 모두 담긴 단독 HTML 파일을 만듭니다. 이 파일은 원우분들께 보내면 폰에서 바로 열 수 있고, 수정·삭제는 잠겨 있습니다.</p>
+      <p>지금까지 적은 모임·수업 일정 · 소식 · 사진 · 전화번호가 모두 담긴 단독 HTML 파일을 만듭니다. 이 파일은 원우분들께 보내면 폰에서 바로 열 수 있고, 수정·삭제는 잠겨 있습니다.</p>
       <button type="button" class="primary" id="exportDist">원우 배포용 HTML 내려받기</button>
     </div>
 
     <div class="installnote" id="installNote">
       <h3>폰 홈 화면에 꽂아 두기</h3>
       <p>Android Chrome: 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>iPhone Safari: 아래 공유 버튼 → <b>홈 화면에 추가</b></p>
-      <p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 체크한 내용이 사라질 수 있어요.</p>
+      <p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 저장한 내용이 사라질 수 있어요.</p>
     </div>
   </section>
 
@@ -2177,7 +2170,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script id="kgu-config" type="application/json">{"mode":"dist","seed":{"version":1797621403962,"exportedAt":"2026-12-18T19:16:43Z","notices":[{"id":"nmxtddcfu0e59","title":"12월 28일(월) 송년회 안내","body":"일시: 12월 28일(월) 오후 6시 / 장소: 금고기 마포본점 (일정 탭에서 참석 여부를 체크해 주세요.)","pinned":true,"created":1797621402962}],"schedules":[{"id":"smxtddcfurv61","date":"2026-12-28","title":"송년회 (오후 6시 · 금고기 마포본점)","kind":"모임","professor":"","created":1797621403962}],"photos":{},"photoRemoved":{},"phones":{},"infos":{}}}</script>
+<script id="kgu-config" type="application/json">{"mode":"dist","seed":{"version":1797623160000,"exportedAt":"2026-12-18T19:46:00Z","notices":[],"schedules":[{"id":"smxtddcfurv61","date":"2026-12-28","title":"송년회 (오후 6시 · 금고기 마포본점)","kind":"모임","professor":"","created":1797621403962}],"photos":{},"photoRemoved":{},"phones":{},"infos":{}}}</script>
 
 <script>
 (function () {
@@ -2902,7 +2895,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   var SCHED_PREFIX = 'kgu.schedule.';
   var ATTEND_PREFIX = 'kgu.attend.';
 
-  /* ---------- 중요 공지 ---------- */
+  /* ---------- 모임 및 소식 ---------- */
   var notices = [];
   var noticeForm = document.getElementById('noticeForm');
   var noticeTitle = document.getElementById('noticeTitle');
@@ -2939,12 +2932,16 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   function renderNotices() {
     var list = document.getElementById('noticeList');
     var empty = document.getElementById('noticeEmpty');
+    var wrap = document.getElementById('newsWrap');
     list.textContent = '';
+    // 소식이 없으면 소식 묶음을 숨긴다 (관리자 모드에서는 소식 추가를 위해 보여 준다)
+    if (wrap) wrap.hidden = !notices.length && !admin;
     if (!notices.length) {
       empty.textContent = admin
-        ? '아직 올라온 공지가 없어요. 위에 제목과 내용을 적고 ‘공지 추가’를 누르면 여기에 차곡차곡 쌓여요.'
-        : '아직 올라온 공지가 없어요.';
+        ? '아직 올라온 소식이 없어요. 아래에 제목과 내용을 적고 ‘소식 추가’를 누르면 여기에 차곡차곡 쌓여요.'
+        : '아직 올라온 소식이 없어요.';
       empty.hidden = false;
+      renderSchedules();
       return;
     }
     empty.hidden = true;
@@ -2989,12 +2986,12 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
         var acts = document.createElement('div');
         acts.className = 'nacts';
 
-        var pin = buildIconBtn('glyph-flag', n.pinned ? '중요 고정 해제' : '중요 공지로 고정', 'pinbtn');
+        var pin = buildIconBtn('glyph-flag', n.pinned ? '중요 고정 해제' : '중요 소식으로 고정', 'pinbtn');
         pin.setAttribute('aria-pressed', n.pinned ? 'true' : 'false');
         pin.addEventListener('click', function () { togglePin(n.id); });
         acts.appendChild(pin);
 
-        var del = buildIconBtn('glyph-trash', '공지 삭제', 'delbtn');
+        var del = buildIconBtn('glyph-trash', '소식 삭제', 'delbtn');
         del.addEventListener('click', function () { deleteNotice(n.id); });
         acts.appendChild(del);
 
@@ -3004,6 +3001,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
       li.appendChild(row);
       list.appendChild(li);
     });
+    renderSchedules();
   }
 
   function togglePin(id) {
@@ -3033,13 +3031,19 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     });
   }
 
+  if (noticePin) {
+    noticePin.addEventListener('click', function () {
+      noticePin.setAttribute('aria-pressed', noticePin.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  }
+
   if (noticeForm) {
     noticeForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!admin) return;
       var title = noticeTitle.value.trim();
       if (!title) {
-        noticeErr.textContent = '공지 제목을 입력해 주세요.';
+        noticeErr.textContent = '소식 제목을 입력해 주세요.';
         noticeErr.hidden = false;
         noticeTitle.focus();
         return;
@@ -3047,29 +3051,31 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
       noticeErr.hidden = true;
       var body = noticeBody.value.trim();
       var id = newId('n');
-      var item = { id: id, title: title, body: body, pinned: !!noticePin.checked, created: Date.now() };
+      var item = { id: id, title: title, body: body, pinned: noticePin.getAttribute('aria-pressed') === 'true', created: Date.now() };
       write(store, NOTICE_PREFIX + id, JSON.stringify(item));
       var ids = readJSON(NOTICE_INDEX, []);
       if (!Array.isArray(ids)) ids = [];
       ids.push(id);
       write(store, NOTICE_INDEX, JSON.stringify(ids));
       noticeForm.reset();
-      noticePin.checked = false;
+      noticePin.setAttribute('aria-pressed', 'false');
       loadNotices();
       renderNotices();
-      toast('공지를 추가했어요.');
+      toast('소식을 추가했어요.');
     });
   }
 
-  /* ---------- 수업일 · 모임 ---------- */
+  /* ---------- 모임 · 수업 일정 ---------- */
   var schedules = [];
-  var kind = '수업';
-  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.segbtn[data-kind]'));
   var schedForm = document.getElementById('schedForm');
   var schedDate = document.getElementById('schedDate');
   var schedTitle = document.getElementById('schedTitle');
   var schedProfessor = document.getElementById('schedProfessor');
   var schedErr = document.getElementById('schedErr');
+  var meetForm = document.getElementById('meetForm');
+  var meetDate = document.getElementById('meetDate');
+  var meetTitle = document.getElementById('meetTitle');
+  var meetErr = document.getElementById('meetErr');
 
   function profLabel(p) {
     var t = String(p == null ? '' : p).trim();
@@ -3114,71 +3120,52 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     schedules = out;
   }
 
-  function renderSchedules() {
-    var list = document.getElementById('schedList');
-    var empty = document.getElementById('schedEmpty');
-    list.textContent = '';
-    if (!schedules.length) {
-      empty.textContent = admin
-        ? '아직 잡힌 수업이나 모임이 없어요. 위에서 날짜와 이름을 골라 추가해 보세요.'
-        : '아직 잡힌 수업이나 모임이 없어요.';
-      empty.hidden = false;
-      return;
-    }
-    empty.hidden = true;
+  function buildSchedItem(s) {
+    var li = document.createElement('li');
+    li.className = 'sitem';
 
-    schedules.forEach(function (s) {
-      var checked = read(store, ATTEND_PREFIX + s.id) === '1';
-      var li = document.createElement('li');
-      li.className = 'sitem';
+    var row = document.createElement('div');
+    row.className = 'srow';
 
-      var label = document.createElement('label');
-      label.className = 'srow';
+    var body = document.createElement('span');
+    body.className = 'sbody';
 
-      var box = document.createElement('span');
-      box.className = 'box';
-      var input = document.createElement('input');
-      input.type = 'checkbox';
-      input.className = 'check attend';
-      input.checked = checked;
-      input.setAttribute('aria-label', s.title + ' 참석');
-      var tick = document.createElement('span');
-      tick.className = 'tick';
-      tick.setAttribute('aria-hidden', 'true');
-      box.appendChild(input);
-      box.appendChild(tick);
-      label.appendChild(box);
-
-      var body = document.createElement('span');
-      body.className = 'sbody';
-
-      var line = document.createElement('span');
-      line.className = 'sline';
-      var isMeet = s.kind === '모임';
-      var dateEl = document.createElement('span');
-      dateEl.className = 'sdate';
-      dateEl.textContent = fmtDate(s.date);
-      var sep1 = document.createElement('span');
-      sep1.className = 'ssep';
-      sep1.setAttribute('aria-hidden', 'true');
-      sep1.textContent = '·';
-      var kindEl = document.createElement('span');
-      kindEl.className = 'kind ' + (isMeet ? 'meet' : 'class');
+    var line = document.createElement('span');
+    line.className = 'sline';
+    var isMeet = s.kind === '모임';
+    var kindEl = document.createElement('span');
+    kindEl.className = 'kind ' + (isMeet ? 'meet' : 'class');
+    if (isMeet) {
+      var star = document.createElement('span');
+      star.className = 'mstar';
+      star.style.color = '#D93829';
+      star.textContent = '★';
+      kindEl.appendChild(star);
+    } else {
       var kdot = document.createElement('span');
       kdot.className = 'kdot';
       kindEl.appendChild(kdot);
-      kindEl.appendChild(document.createTextNode(isMeet ? '모임' : '수업'));
-      line.appendChild(dateEl);
-      line.appendChild(sep1);
-      line.appendChild(kindEl);
-      body.appendChild(line);
+    }
+    kindEl.appendChild(document.createTextNode(isMeet ? '모임' : '수업'));
+    var sep1 = document.createElement('span');
+    sep1.className = 'ssep';
+    sep1.setAttribute('aria-hidden', 'true');
+    sep1.textContent = '·';
+    var dateEl = document.createElement('span');
+    dateEl.className = 'sdate';
+    dateEl.textContent = fmtDate(s.date);
+    line.appendChild(kindEl);
+    line.appendChild(sep1);
+    line.appendChild(dateEl);
+    body.appendChild(line);
 
-      var tline = document.createElement('span');
-      tline.className = 'stitleline';
-      var stitle = document.createElement('span');
-      stitle.className = 'stitle';
-      stitle.textContent = s.title;
-      tline.appendChild(stitle);
+    var tline = document.createElement('span');
+    tline.className = 'stitleline';
+    var stitle = document.createElement('span');
+    stitle.className = 'stitle';
+    stitle.textContent = s.title;
+    tline.appendChild(stitle);
+    if (!isMeet) {
       var prof = profLabel(s.professor);
       if (prof) {
         var sep2 = document.createElement('span');
@@ -3191,34 +3178,37 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
         tline.appendChild(sep2);
         tline.appendChild(sprof);
       }
-      body.appendChild(tline);
-      label.appendChild(body);
+    }
+    body.appendChild(tline);
+    row.appendChild(body);
+    li.appendChild(row);
 
-      input.addEventListener('change', function () {
-        write(store, ATTEND_PREFIX + s.id, input.checked ? '1' : '0');
-        renderSchedules();
-      });
+    if (admin) {
+      var del = buildIconBtn('glyph-trash', s.title + ' 일정 삭제', 'delbtn');
+      del.addEventListener('click', function () { deleteSchedule(s.id); });
+      li.appendChild(del);
+    }
+    return li;
+  }
 
-      li.appendChild(label);
-
-      if (checked) {
-        var tag = document.createElement('span');
-        tag.className = 'tag ok';
-        var dot = document.createElement('span');
-        dot.className = 'dot';
-        tag.appendChild(dot);
-        tag.appendChild(document.createTextNode('참석'));
-        li.appendChild(tag);
-      }
-
-      if (admin) {
-        var del = buildIconBtn('glyph-trash', s.title + ' 일정 삭제', 'delbtn');
-        del.addEventListener('click', function () { deleteSchedule(s.id); });
-        li.appendChild(del);
-      }
-
-      list.appendChild(li);
+  function renderSchedules() {
+    var meetList = document.getElementById('meetList');
+    var classList = document.getElementById('classList');
+    var meetEmpty = document.getElementById('meetEmpty');
+    var classEmpty = document.getElementById('classEmpty');
+    if (!meetList || !classList) return;
+    meetList.textContent = '';
+    classList.textContent = '';
+    var meets = [];
+    var classes = [];
+    schedules.forEach(function (s) {
+      if (s.kind === '모임') meets.push(s);
+      else classes.push(s);
     });
+    meets.forEach(function (s) { meetList.appendChild(buildSchedItem(s)); });
+    classes.forEach(function (s) { classList.appendChild(buildSchedItem(s)); });
+    if (meetEmpty) meetEmpty.hidden = meets.length > 0 || notices.length > 0;
+    if (classEmpty) classEmpty.hidden = classes.length > 0;
   }
 
   function deleteSchedule(id) {
@@ -3233,60 +3223,54 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     renderSchedules();
   }
 
-  segBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      kind = b.getAttribute('data-kind') === '모임' ? '모임' : '수업';
-      segBtns.forEach(function (x) {
-        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  function wireSchedForm(form, dateEl, titleEl, profEl, errEl, fixedKind, toastMsg) {
+    if (!form) return;
+    if (titleEl) {
+      titleEl.addEventListener('input', function () {
+        if (!errEl.hidden && titleEl.value.trim()) errEl.hidden = true;
       });
-    });
-  });
-
-  if (schedTitle) {
-    schedTitle.addEventListener('input', function () {
-      if (!schedErr.hidden && schedTitle.value.trim()) schedErr.hidden = true;
-    });
-  }
-  if (schedDate) {
-    schedDate.addEventListener('input', function () {
-      if (!schedErr.hidden && schedDate.value) schedErr.hidden = true;
-    });
-  }
-
-  if (schedForm) {
-    schedForm.addEventListener('submit', function (ev) {
+    }
+    if (dateEl) {
+      dateEl.addEventListener('input', function () {
+        if (!errEl.hidden && dateEl.value) errEl.hidden = true;
+      });
+    }
+    form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!admin) return;
-      var date = schedDate.value;
-      var title = schedTitle.value.trim();
+      var date = dateEl.value;
+      var title = titleEl.value.trim();
       if (!date) {
-        schedErr.textContent = '날짜를 골라 주세요.';
-        schedErr.hidden = false;
-        schedDate.focus();
+        errEl.textContent = '날짜를 골라 주세요.';
+        errEl.hidden = false;
+        dateEl.focus();
         return;
       }
       if (!title) {
-        schedErr.textContent = '일정 이름을 입력해 주세요.';
-        schedErr.hidden = false;
-        schedTitle.focus();
+        errEl.textContent = fixedKind === '모임' ? '모임 이름을 입력해 주세요.' : '수업 이름을 입력해 주세요.';
+        errEl.hidden = false;
+        titleEl.focus();
         return;
       }
-      schedErr.hidden = true;
-      var prof = schedProfessor ? schedProfessor.value.trim() : '';
+      errEl.hidden = true;
+      var prof = profEl ? profEl.value.trim() : '';
       var id = newId('s');
-      var item = { id: id, date: date, title: title, kind: kind, professor: prof, created: Date.now() };
+      var item = { id: id, date: date, title: title, kind: fixedKind, professor: prof, created: Date.now() };
       write(store, SCHED_PREFIX + id, JSON.stringify(item));
       var ids = readJSON(SCHED_INDEX, []);
       if (!Array.isArray(ids)) ids = [];
       ids.push(id);
       write(store, SCHED_INDEX, JSON.stringify(ids));
-      schedTitle.value = '';
-      if (schedProfessor) schedProfessor.value = '';
+      titleEl.value = '';
+      if (profEl) profEl.value = '';
       loadSchedules();
       renderSchedules();
-      toast('일정을 추가했어요.');
+      toast(toastMsg);
     });
   }
+
+  wireSchedForm(schedForm, schedDate, schedTitle, schedProfessor, schedErr, '수업', '수업 일정을 추가했어요.');
+  wireSchedForm(meetForm, meetDate, meetTitle, null, meetErr, '모임', '모임 일정을 추가했어요.');
 
   /* ---------- 관리자 모드 (미니앱에서만) ---------- */
   var adminBar = document.getElementById('adminBar');
@@ -3384,9 +3368,12 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
     for (var t = 0; t < tb.length; t++) tb[t].setAttribute('aria-pressed', tb[t].getAttribute('data-tab') === 'contacts' ? 'true' : 'false');
 
     var nl = clone.querySelector('#noticeList'); if (nl) nl.textContent = '';
-    var sl = clone.querySelector('#schedList'); if (sl) sl.textContent = '';
-    var ne = clone.querySelector('#noticeEmpty'); if (ne) { ne.hidden = false; ne.textContent = '아직 올라온 공지가 없어요.'; }
-    var se = clone.querySelector('#schedEmpty'); if (se) { se.hidden = false; se.textContent = '아직 잡힌 수업이나 모임이 없어요.'; }
+    var ml = clone.querySelector('#meetList'); if (ml) ml.textContent = '';
+    var cl = clone.querySelector('#classList'); if (cl) cl.textContent = '';
+    var nw = clone.querySelector('#newsWrap'); if (nw) nw.hidden = true;
+    var ne = clone.querySelector('#noticeEmpty'); if (ne) { ne.hidden = true; ne.textContent = '아직 올라온 소식이 없어요.'; }
+    var me = clone.querySelector('#meetEmpty'); if (me) { me.hidden = false; me.textContent = '등록된 모임 일정이 아직 없습니다.'; }
+    var ce = clone.querySelector('#classEmpty'); if (ce) { ce.hidden = false; ce.textContent = '등록된 수업 일정이 아직 없습니다.'; }
     var qq = clone.querySelector('#q'); if (qq) qq.value = '';
     var qc = clone.querySelector('#qclear'); if (qc) qc.hidden = true;
     var nc = clone.querySelector('#noContact'); if (nc) nc.hidden = true;
@@ -3419,7 +3406,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
       inote.id = 'installNote';
       inote.innerHTML = '<h3>폰 홈 화면에 꽂아 두기</h3>' +
         '<p>Android Chrome: 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>iPhone Safari: 아래 공유 버튼 → <b>홈 화면에 추가</b></p>' +
-        '<p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 체크한 내용이 사라질 수 있어요.</p>';
+        '<p class="storage-warn" id="storageWarn" hidden>이 브라우저에서는 저장 기능이 막혀 있어, 새로 열면 저장한 내용이 사라질 수 있어요.</p>';
       boardPanel.appendChild(inote);
     }
 
@@ -3517,6 +3504,7 @@ try { if (localStorage.getItem('kgu.unlocked') === '1') document.documentElement
   applySeed();
 
   if (schedDate && !schedDate.value) schedDate.value = todayISO();
+  if (meetDate && !meetDate.value) meetDate.value = todayISO();
 
   if (!READONLY_DIST) {
     var wasAdmin = read(sessionStore, 'kgu.admin') === '1';
